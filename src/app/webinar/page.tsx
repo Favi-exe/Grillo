@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { PieDePagina } from "@/components/landing/Secciones";
 import {
+  AntesYDespues,
   BarraFija,
+  DosFormas,
   BarraSuperior,
   CapituloCamino,
   CapituloGuia,
@@ -33,8 +35,10 @@ export default function PaginaWebinar() {
       <main>
         <Heroe />
         <CapituloMundo />
+        <DosFormas />
         <CapituloLlamada />
         <CapituloMiedos />
+        <AntesYDespues />
         <CapituloGuia />
         <CapituloCamino />
         <CapituloRegreso />

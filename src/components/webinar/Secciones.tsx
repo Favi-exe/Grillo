@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
-import { BellIcon, CalendarIcon, CheckIcon, ClockIcon, CricketMark, HeartIcon, MicIcon, PeopleIcon } from "@/components/icons";
+import { BellIcon, CalendarIcon, CheckIcon, ClockIcon, CricketMark, HeartIcon, MicIcon, PeopleIcon, XIcon } from "@/components/icons";
 import { Contenedor, Etiqueta } from "@/components/landing/base";
 import { LibroPortada } from "@/components/landing/Maquetas";
 import { enlaceGoogleCalendar, fechaDelWebinar, textoDia, textoHora, WEBINAR } from "@/lib/webinar";
@@ -92,7 +92,11 @@ export function Heroe() {
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sand-800 opacity-0 animate-fade-rise stagger-2 sm:text-xl">
             Aprende con Cecilia, asistente social, a acompañar a tu mamá o a tu papá mayor cuando no puedes estar a su lado, y a guardar su historia mientras tanto.
           </p>
-          <div className="mt-6 opacity-0 animate-fade-rise stagger-3">
+          <p className="mt-4 max-w-2xl rounded-2xl border-l-4 border-ember-600 bg-white/70 px-4 py-3 text-lg font-semibold leading-snug text-dusk-900 opacity-0 animate-fade-rise stagger-2 sm:text-xl">
+            En {WEBINAR.duracionMin} minutos te llevas un plan simple para acompañarla cada semana, aunque vivas lejos.
+          </p>
+          <div className="mt-7 opacity-0 animate-fade-rise stagger-3">
+            <Paso n={1} texto="Mira el video" />
             <VideoCecilia
               mp4={WEBINAR.video.mp4}
               youtubeId={WEBINAR.video.youtubeId}
@@ -103,18 +107,18 @@ export function Heroe() {
           </div>
           <ul className="mt-6 grid gap-2.5 text-base text-sand-900 opacity-0 animate-fade-rise stagger-4 sm:grid-cols-3">
             {[
-              [ClockIcon, `${WEBINAR.duracionMin} minutos`],
-              [PeopleIcon, "100% online y gratis"],
-              [MicIcon, "Con tus preguntas"],
-            ].map(([Icono, t]) => {
-              const I = Icono as typeof ClockIcon;
-              return (
-                <li key={t as string} className="flex items-center gap-2.5 rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-sand-300">
-                  <I className="h-5 w-5 shrink-0 text-ember-700" aria-hidden="true" />
-                  <span className="font-semibold">{t as string}</span>
-                </li>
-              );
-            })}
+              { Icono: CalendarIcon, t: diaMin && hora ? mayuscula(diaMin) : "Fecha por confirmar", d: diaMin && hora ? `${hora} h, hora de Chile` : "Te avisamos por correo" },
+              { Icono: PeopleIcon, t: "100% online y gratis", d: "Desde tu celular o computador" },
+              { Icono: ClockIcon, t: `${WEBINAR.duracionMin} minutos`, d: "Con tiempo para tus preguntas" },
+            ].map(({ Icono, t, d }) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-white/70 px-4 py-3 ring-1 ring-sand-300">
+                <Icono className="mt-0.5 h-5 w-5 shrink-0 text-ember-700" aria-hidden="true" />
+                <span>
+                  <span className="block font-bold leading-snug">{t}</span>
+                  <span className="block text-sm text-sand-800">{d}</span>
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -132,8 +136,120 @@ export function Heroe() {
               Cupos limitados: quedan {WEBINAR.cupos}.
             </p>
           )}
-          <Formulario id="inscripcion" />
+          <div>
+            <Paso n={2} texto="Reserva tu cupo" />
+            <Formulario id="inscripcion" />
+          </div>
         </div>
+      </Contenedor>
+    </section>
+  );
+}
+
+function Paso({ n, texto }: { n: number; texto: string }) {
+  return (
+    <p className="mb-3 flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.16em] text-dusk-800">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ember-700 text-sm text-white">{n}</span>
+      Paso {n} · {texto}
+    </p>
+  );
+}
+
+function BotonReservar({ texto = "Quiero reservar mi cupo", oscuro = false }: { texto?: string; oscuro?: boolean }) {
+  return (
+    <div className="aparecer mt-10 text-center">
+      <a
+        href="#inscripcion"
+        className={`inline-flex min-h-[56px] items-center justify-center rounded-full px-8 text-lg font-bold shadow-warm transition ${
+          oscuro ? "bg-gold-500 text-dusk-900 hover:bg-gold-400" : "bg-ember-700 text-white hover:bg-ember-800"
+        }`}
+      >
+        {texto}
+      </a>
+    </div>
+  );
+}
+
+export function DosFormas() {
+  return (
+    <section className="bg-sand-100 py-20 lg:py-24">
+      <Contenedor className="max-w-3xl">
+        <div className="aparecer rounded-4xl bg-white p-7 text-center shadow-warm-sm ring-1 ring-sand-300 sm:p-10">
+          <h2 className="font-heading text-3xl font-semibold leading-tight text-dusk-900 sm:text-4xl">
+            Hay dos formas de pasar esta semana
+          </h2>
+          <ol className="mx-auto mt-8 max-w-xl space-y-3 text-left">
+            <li className="flex items-start gap-4 rounded-2xl bg-sand-100 px-5 py-4">
+              <span className="font-heading text-2xl font-semibold text-sand-700">1.</span>
+              <span className="text-lg leading-snug text-sand-700 line-through decoration-2">
+                Preguntándote cada noche si de verdad está bien.
+              </span>
+            </li>
+            <li className="flex items-start gap-4 rounded-2xl bg-ember-50 px-5 py-4 ring-2 ring-ember-300">
+              <span className="font-heading text-2xl font-semibold text-ember-700">2.</span>
+              <span className="text-lg font-semibold leading-snug text-dusk-900">
+                Sabiendo cómo acompañarla aunque no puedas estar a su lado.
+              </span>
+            </li>
+          </ol>
+          <p className="mt-7 font-heading text-xl font-semibold text-ember-700">En el webinar te mostramos la segunda.</p>
+        </div>
+        <BotonReservar />
+      </Contenedor>
+    </section>
+  );
+}
+
+export function AntesYDespues() {
+  const antes = [
+    "Te enteras de cómo está solo cuando llamas.",
+    "Las visitas se van en preguntar si tomó los remedios.",
+    "Te preocupas, pero no sabes bien qué mirar.",
+    "Sus historias se quedan sin contar.",
+  ];
+  const despues = [
+    "Tienes un plan simple de contacto para la semana.",
+    "Conversan de su vida, no solo de remedios.",
+    "Sabes qué señales mirar y cuándo pedir ayuda profesional.",
+    "Empiezas a guardar su historia para la familia.",
+  ];
+  return (
+    <section className="bg-sand-50 py-20 lg:py-28">
+      <Contenedor className="max-w-5xl">
+        <div className="aparecer mx-auto max-w-3xl text-center">
+          <h2 className="font-heading text-4xl font-semibold leading-tight text-dusk-900 sm:text-[2.75rem]">
+            Antes del webinar. <span className="text-ember-700">Después del webinar.</span>
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <article className="aparecer rounded-4xl bg-sand-200 p-7 ring-1 ring-sand-300">
+            <h3 className="font-heading text-2xl font-semibold text-sand-800">Antes</h3>
+            <ul className="mt-5 space-y-4">
+              {antes.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-lg leading-snug text-sand-800">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-clay-400/20 text-clay-600">
+                    <XIcon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="aparecer rounded-4xl bg-white p-7 shadow-warm ring-2 ring-ember-300">
+            <h3 className="font-heading text-2xl font-semibold text-ember-700">Después</h3>
+            <ul className="mt-5 space-y-4">
+              {despues.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-lg font-semibold leading-snug text-dusk-900">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ember-700 text-white">
+                    <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+        <BotonReservar texto="Quiero ese después" />
       </Contenedor>
     </section>
   );
@@ -286,6 +402,7 @@ export function CapituloCamino() {
             </li>
           ))}
         </ol>
+        <BotonReservar texto="Quiero estar en el webinar" />
       </Contenedor>
     </section>
   );
