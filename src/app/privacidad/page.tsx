@@ -24,6 +24,7 @@ export default function PrivacidadPage() {
         <li><strong>Su ánimo:</strong> lo que la persona marca en &quot;¿cómo te sientes hoy?&quot; y lo que Griyo percibe en las charlas.</li>
         <li><strong>Su rutina:</strong> recordatorios, fotos que se suman al libro, preguntas que deja la familia y la hora de aviso diario elegida.</li>
         <li><strong>De uso:</strong> fechas de las charlas, dispositivos vinculados y suscripciones a notificaciones.</li>
+        <li><strong>De inscripciones a webinars:</strong> si te inscribes a un webinar de Griyo, tu nombre, tu correo, tu número de WhatsApp y desde qué enlace llegaste. Los usamos solo para enviarte los datos del webinar y novedades de Griyo, y puedes pedir que los borremos cuando quieras.</li>
         <li><strong>Ritmo del habla:</strong> cuando la persona conversa hablando, su dispositivo mide el ritmo con que habla (palabras por minuto y pausas). No grabamos ni enviamos el audio: solo se guardan esas medidas numéricas, junto al mensaje. Si tu dispositivo no permite esta medición, no se hace.</li>
         <li><strong>Señales:</strong> a partir de lo anterior, Griyo calcula indicadores de contacto y de cambios en la conversación (por ejemplo, variedad de vocabulario, repeticiones, olvidos, ritmo del habla y pausas), comparando a la persona con su propio patrón. Son orientativos, no un diagnóstico, y no están validados clínicamente.</li>
       </ul>
