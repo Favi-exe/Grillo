@@ -56,8 +56,8 @@ export function PantallaConversacion() {
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-3.5 pt-2">
-        <Burbuja quien="griyo">Buenas tardes, Rosa. ¿Cómo estuvo tu día?</Burbuja>
-        <Burbuja quien="persona">Bien, mijito. Estuve tejiendo y me acordé de cuando conocí a mi marido.</Burbuja>
+        <Burbuja quien="griyo">Buenas tardes, Hernán. ¿Cómo estuvo tu día?</Burbuja>
+        <Burbuja quien="persona">Bien, mijito. Estuve ordenando fotos y me acordé de cuando conocí a mi señora.</Burbuja>
         <Burbuja quien="griyo">Qué lindo recuerdo. ¿Dónde se conocieron?</Burbuja>
         <div className="mt-1 flex items-center gap-1.5 self-center rounded-full bg-gold-400/25 px-3 py-1.5 text-xs font-semibold text-sand-900">
           <HeartIcon className="h-3.5 w-3.5 text-clay-500" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function PantallaFamilia() {
     <div className="flex h-full flex-col gap-2.5 bg-sand-100 px-3.5 pb-4 pt-9">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-dusk-600">Vista familiar</p>
-        <p className="font-heading text-lg font-semibold leading-tight text-sand-900">Cómo viene Orlando</p>
+        <p className="font-heading text-lg font-semibold leading-tight text-sand-900">Cómo viene Hernán</p>
       </div>
       <div className="grid grid-cols-3 gap-2 text-center">
         {[
@@ -169,7 +169,7 @@ export function PantallaFamilia() {
           Ánimo bajo
         </div>
         <p className="text-[0.82rem] leading-snug text-sand-900">
-          Orlando lleva unos días más apagado. Extraña a sus hijos y a sus compañeros de la mina. Quizás sea un buen momento para llamarlo o pasar a verlo.
+          Hernán lleva unos días más apagado. Extraña a sus hijos y a sus compañeros de la mina. Quizás sea un buen momento para llamarlo o pasar a verlo.
         </p>
       </div>
       <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 text-xs font-semibold text-sand-900 shadow-warm-sm">
@@ -191,7 +191,7 @@ export function LibroPortada({ className = "" }: { className?: string }) {
         <CricketMark className="h-10 w-10 text-gold-400" aria-hidden="true" />
         <div>
           <p className="font-heading text-2xl font-semibold leading-tight text-sand-50">El Legado Vivo</p>
-          <p className="mb-3 font-heading text-2xl font-semibold leading-tight text-sand-50">de Rosa</p>
+          <p className="mb-3 font-heading text-2xl font-semibold leading-tight text-sand-50">de Hernán</p>
           <span className="mx-auto block h-px w-14 bg-gold-400/70" aria-hidden="true" />
           <p className="mt-3 text-xs text-dusk-100">12 historias recopiladas</p>
         </div>
@@ -210,9 +210,9 @@ export function LibroPagina({ className = "" }: { className?: string }) {
       <p className="mb-3 border-b border-sand-400 pb-3 font-serif text-sm italic leading-relaxed text-dusk-700">
         Algunas historias de cómo se encontraron dos personas y decidieron quedarse juntas.
       </p>
-      <p className="text-[0.62rem] font-bold tracking-wide text-ember-700">10 DE OCTUBRE · MANUEL</p>
+      <p className="text-[0.62rem] font-bold tracking-wide text-ember-700">10 DE OCTUBRE · ELENA</p>
       <p className="font-serif text-sm leading-relaxed text-sand-900">
-        Rosa conoció a Manuel en la chacra donde trabajaba. Él llegaba a vender fruta con su padre y un día se le acercó a pedirle agua. Se casaron en 1966, con un vestido blanco de encaje que le prestó su prima.
+        Hernán conoció a Elena en la chacra donde trabajaba. Ella llegaba a vender fruta con su padre y un día él se le acercó a ofrecerle agua. Se casaron en 1966, y él llevó el terno que le prestó su hermano.
       </p>
     </div>
   );
