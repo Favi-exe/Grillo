@@ -39,6 +39,26 @@ body {
 .stagger-3 { animation-delay: 240ms; }
 .stagger-4 { animation-delay: 320ms; }
 
+/* Landing: las secciones aparecen suavemente al entrar en pantalla, sin JavaScript.
+   Donde el navegador no soporta animation-timeline, simplemente se ven desde el inicio. */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  .aparecer {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 38%;
+  }
+}
+html { scroll-behavior: smooth; }
+h1, h2, h3 { text-wrap: balance; }
+.subrayado-calido {
+  background-image: linear-gradient(transparent 62%, rgba(245, 183, 108, 0.55) 62%, rgba(245, 183, 108, 0.55) 92%, transparent 92%);
+  background-repeat: no-repeat;
+}
+
 /* Respeta la preferencia del sistema: colapsa toda animación/transición.
    Es la forma más robusta de cumplir prefers-reduced-motion — no depende
    de que cada componente lo maneje por separado. */
