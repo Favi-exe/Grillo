@@ -59,6 +59,20 @@ h1, h2, h3 { text-wrap: balance; }
   background-repeat: no-repeat;
 }
 
+/* Maqueta del webinar: alterna la pantalla de inicio y la charla. Termina en
+   opacidad 0 para que, con movimiento reducido, quede quieta en la de inicio. */
+@keyframes pantalla-alterna {
+  0%, 40% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+.animate-pantalla-alterna { animation: pantalla-alterna 10s ease-in-out infinite; }
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-flotar { animation: flotar 4s ease-in-out infinite; }
+
 /* Respeta la preferencia del sistema: colapsa toda animación/transición.
    Es la forma más robusta de cumplir prefers-reduced-motion — no depende
    de que cada componente lo maneje por separado. */

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import { BellIcon, CalendarIcon, CheckIcon, ClockIcon, CricketMark, HeartIcon, MicIcon, PeopleIcon, XIcon } from "@/components/icons";
 import { Contenedor, Etiqueta } from "@/components/landing/base";
-import { LibroPortada } from "@/components/landing/Maquetas";
+import { LibroPortada, MarcoTelefono, PantallaConversacion, PantallaMayor } from "@/components/landing/Maquetas";
 import { enlaceGoogleCalendar, fechaDelWebinar, textoDia, textoHora, WEBINAR } from "@/lib/webinar";
 import BarraFija from "./BarraFija";
 import CuentaRegresiva from "./CuentaRegresiva";
@@ -111,17 +111,34 @@ export function Heroe() {
         <div className={`relative mx-auto w-full max-w-[18rem] self-end opacity-0 animate-fade-rise stagger-2 sm:max-w-sm lg:max-w-none ${anfitriona.foto ? "" : "hidden lg:block"}`}>
           <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-16 rounded-t-[10rem] bg-gradient-to-b from-ember-500/50 to-transparent" />
           {anfitriona.foto ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={anfitriona.foto} alt={anfitriona.nombre} className="relative mx-auto max-h-[34rem] w-auto object-contain object-bottom" />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={anfitriona.foto} alt={anfitriona.nombre} className="relative mx-auto max-h-[34rem] w-auto object-contain object-bottom" />
+              <div className="absolute bottom-6 left-1/2 w-max -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center text-dusk-900 shadow-warm-lg">
+                <p className="font-heading text-lg font-semibold leading-tight">{anfitriona.nombre}</p>
+                <p className="text-sm text-sand-800">{anfitriona.cargo}</p>
+              </div>
+            </>
           ) : (
-            <div className="relative flex aspect-[4/5] items-end justify-center pb-10">
-              <GriyoMascota estado="feliz" className="h-56 w-56 drop-shadow-2xl sm:h-72 sm:w-72" aria-hidden="true" />
+            <div className="relative pb-14 pt-4">
+              <GriyoMascota estado="feliz" className="absolute -top-2 left-1/2 z-20 h-20 w-20 -translate-x-1/2 drop-shadow-lg" aria-hidden="true" />
+              <MarcoTelefono className="relative z-10 mt-10">
+                <div className="absolute inset-0">
+                  <PantallaMayor />
+                </div>
+                <div className="absolute inset-0 animate-pantalla-alterna">
+                  <PantallaConversacion />
+                </div>
+              </MarcoTelefono>
+              <div className="absolute bottom-24 left-0 z-20 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 text-dusk-900 shadow-warm-lg animate-flotar">
+                <BellIcon className="h-5 w-5 text-ember-700" aria-hidden="true" />
+                <span className="text-sm font-semibold leading-tight">Aviso a la familia<br /><span className="font-normal text-sand-800">Hoy conversaron 20 min</span></span>
+              </div>
+              <p className="absolute bottom-0 left-1/2 w-max -translate-x-1/2 text-sm font-semibold text-dusk-100">
+                Así acompaña Griyo a tu familiar
+              </p>
             </div>
           )}
-          <div className="absolute bottom-6 left-1/2 w-max -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center text-dusk-900 shadow-warm-lg">
-            <p className="font-heading text-lg font-semibold leading-tight">{anfitriona.nombre}</p>
-            <p className="text-sm text-sand-800">{anfitriona.cargo}</p>
-          </div>
         </div>
       </Contenedor>
     </section>
