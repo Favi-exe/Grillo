@@ -9,15 +9,17 @@ import VistaResumen from "./VistaResumen";
 import VistaSuscripciones from "./VistaSuscripciones";
 import VistaUsuarios from "./VistaUsuarios";
 import { haceCuanto, numero } from "./ui";
-import { ChartIcon, CricketMark, HomeIcon, LogOutIcon, PeopleIcon, RefreshIcon, UserIcon, WalletIcon } from "@/components/icons";
+import VistaWebinar from "./VistaWebinar";
+import { CalendarIcon, ChartIcon, CricketMark, HomeIcon, LogOutIcon, PeopleIcon, RefreshIcon, UserIcon, WalletIcon } from "@/components/icons";
 
-type Pestana = "resumen" | "familias" | "usuarios" | "suscripciones";
+type Pestana = "resumen" | "familias" | "usuarios" | "suscripciones" | "webinar";
 
 const PESTANAS: { id: Pestana; texto: string; Icono: (p: { className?: string }) => ReactNode }[] = [
   { id: "resumen", texto: "Resumen", Icono: ChartIcon },
   { id: "familias", texto: "Familias", Icono: HomeIcon },
   { id: "usuarios", texto: "Usuarios", Icono: UserIcon },
   { id: "suscripciones", texto: "Suscripciones", Icono: WalletIcon },
+  { id: "webinar", texto: "Webinar", Icono: CalendarIcon },
 ];
 
 function pestanaDesdeHash(): Pestana {
@@ -171,6 +173,7 @@ export default function AdminPanel({ onSalir }: { onSalir: () => void }) {
             {pestana === "suscripciones" && (
               <VistaSuscripciones resumen={resumen} onEditar={(id) => setSeleccion({ abueloId: id, editar: true })} />
             )}
+            {pestana === "webinar" && <VistaWebinar />}
           </div>
 
           <p className="text-sm text-sand-700 text-center pb-4">
