@@ -60,7 +60,7 @@ export default function FormularioInscripcion({ id, fechaTexto, textoAcceso, enl
 
   if (estado === "listo") {
     const compartir = `https://wa.me/?text=${encodeURIComponent(
-      `Mira este webinar gratuito sobre cómo acompañar a una persona mayor cuando no puedes estar a su lado: ${window.location.origin}/webinar`
+      `Mira este webinar gratuito sobre cómo acompañar a una persona mayor cuando no puedes estar a su lado: ${window.location.origin}/webinar?utm_source=whatsapp&utm_medium=compartido`
     )}`;
     return (
       <div id={id} data-formulario-inscripcion className="scroll-mt-24 rounded-4xl bg-white p-6 text-center shadow-warm-lg ring-1 ring-sand-300 sm:p-8">
