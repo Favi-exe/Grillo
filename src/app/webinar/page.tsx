@@ -13,6 +13,7 @@ import {
   CapituloRegreso,
   CierreInscripcion,
   Heroe,
+  PasosInscripcion,
   PreguntasWebinar,
 } from "@/components/webinar/Secciones";
 import { WEBINAR } from "@/lib/webinar";
@@ -34,6 +35,7 @@ export default function PaginaWebinar() {
       <BarraSuperior />
       <main>
         <Heroe />
+        <PasosInscripcion />
         <CapituloMundo />
         <DosFormas />
         <CapituloLlamada />

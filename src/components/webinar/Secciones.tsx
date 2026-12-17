@@ -54,11 +54,11 @@ function Capitulo({ n, titulo, oscuro = false }: { n: string; titulo: string; os
 
 export function BarraSuperior() {
   return (
-    <header className="border-b border-sand-400/60 bg-sand-100/90 backdrop-blur-md">
+    <header className="border-b border-white/10 bg-[#2B2236]">
       <Contenedor className="flex h-[4.25rem] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2" aria-label="Griyo, inicio">
-          <CricketMark className="h-8 w-8 text-ember-700" aria-hidden="true" />
-          <span className="font-heading text-2xl font-semibold text-dusk-800">Griyo</span>
+          <CricketMark className="h-8 w-8 text-gold-400" aria-hidden="true" />
+          <span className="font-heading text-2xl font-semibold text-white">Griyo</span>
         </Link>
         <a
           href="#inscripcion"
@@ -72,30 +72,69 @@ export function BarraSuperior() {
 }
 
 export function Heroe() {
-  const { completa, diaMin, hora } = datosDeFecha();
+  const { completa } = datosDeFecha();
+  const { anfitriona } = WEBINAR;
   return (
-    <section className="relative overflow-hidden bg-dusk-soft">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-dawn/35 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 -left-32 h-[28rem] w-[28rem] rounded-full bg-dusk-300/30 blur-3xl" />
-      <Contenedor className="relative grid items-start gap-8 pb-16 pt-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10 lg:pb-24 lg:pt-12">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5 opacity-0 animate-fade-rise">
-            <Etiqueta>Webinar gratuito</Etiqueta>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-sm font-bold text-dusk-800 ring-1 ring-sand-300">
-              <CalendarIcon className="h-4 w-4 text-ember-700" aria-hidden="true" />
-              {completa ?? "Fecha por confirmar"}
-            </span>
-          </div>
-          <h1 className="mt-4 font-heading text-[2.15rem] font-semibold leading-[1.1] text-dusk-900 opacity-0 animate-fade-rise stagger-1 sm:text-5xl lg:text-[3.1rem]">
-            Llamas todos los domingos. <span className="text-ember-700">¿Y el resto de la semana?</span>
+    <section className="relative overflow-hidden bg-[linear-gradient(150deg,#2B2236_0%,#3A2D48_55%,#5A3A4F_100%)] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-10 h-[36rem] w-[36rem] rounded-full bg-ember-500/25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-dusk-400/25 blur-3xl" />
+      <Contenedor className="relative grid items-center gap-10 pb-14 pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:pb-0 lg:pt-14">
+        <div className="lg:pb-20">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-sand-100 opacity-0 animate-fade-rise">
+            <span className="h-2 w-2 rounded-full bg-gold-400" aria-hidden="true" />
+            Webinar gratuito · {completa ?? "Fecha por confirmar"}
+          </p>
+          <h1 className="mt-5 font-heading text-[2.2rem] font-semibold leading-[1.08] opacity-0 animate-fade-rise stagger-1 sm:text-5xl lg:text-[3.5rem]">
+            En {WEBINAR.duracionMin} minutos aprenderás a acompañar a tu mamá o papá <span className="text-gold-400">cada semana</span>, aunque vivas lejos
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sand-800 opacity-0 animate-fade-rise stagger-2 sm:text-xl">
-            Aprende con Cecilia, asistente social, a acompañar a tu mamá o a tu papá mayor cuando no puedes estar a su lado, y a guardar su historia mientras tanto.
+          <p className="mt-5 max-w-2xl text-xl font-semibold leading-snug text-ember-300 opacity-0 animate-fade-rise stagger-2 sm:text-2xl">
+            Y a guardar su historia en un libro para toda la familia.
           </p>
-          <p className="mt-4 max-w-2xl rounded-2xl border-l-4 border-ember-600 bg-white/70 px-4 py-3 text-lg font-semibold leading-snug text-dusk-900 opacity-0 animate-fade-rise stagger-2 sm:text-xl">
-            En {WEBINAR.duracionMin} minutos te llevas un plan simple para acompañarla cada semana, aunque vivas lejos.
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-dusk-100 opacity-0 animate-fade-rise stagger-2">
+            Con {anfitriona.nombre}, asistente social. Aunque no seas bueno con la tecnología.
           </p>
-          <div className="mt-7 opacity-0 animate-fade-rise stagger-3">
+          <div className="mt-8 flex flex-col gap-3 opacity-0 animate-fade-rise stagger-3 sm:flex-row">
+            <a href="#inscripcion" className="inline-flex min-h-[58px] items-center justify-center gap-2 rounded-2xl bg-ember-600 px-8 text-lg font-bold text-white shadow-warm-lg transition hover:bg-ember-500">
+              Quiero mi cupo gratis <span aria-hidden="true">→</span>
+            </a>
+            <a href="#programa" className="inline-flex min-h-[58px] items-center justify-center rounded-2xl border-2 border-white/40 px-8 text-lg font-bold text-white transition hover:bg-white/10">
+              Ver el programa
+            </a>
+          </div>
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold text-sand-100 opacity-0 animate-fade-rise stagger-4">
+            <li className="flex items-center gap-2"><PeopleIcon className="h-5 w-5 text-gold-400" aria-hidden="true" />100% online</li>
+            <li className="flex items-center gap-2"><ClockIcon className="h-5 w-5 text-gold-400" aria-hidden="true" />{WEBINAR.duracionMin} minutos</li>
+            <li className="flex items-center gap-2"><HeartIcon className="h-5 w-5 text-gold-400" aria-hidden="true" />Sin costo</li>
+          </ul>
+        </div>
+
+        <div className={`relative mx-auto w-full max-w-[18rem] self-end opacity-0 animate-fade-rise stagger-2 sm:max-w-sm lg:max-w-none ${anfitriona.foto ? "" : "hidden lg:block"}`}>
+          <div aria-hidden="true" className="absolute inset-x-6 bottom-0 top-16 rounded-t-[10rem] bg-gradient-to-b from-ember-500/50 to-transparent" />
+          {anfitriona.foto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={anfitriona.foto} alt={anfitriona.nombre} className="relative mx-auto max-h-[34rem] w-auto object-contain object-bottom" />
+          ) : (
+            <div className="relative flex aspect-[4/5] items-end justify-center pb-10">
+              <GriyoMascota estado="feliz" className="h-56 w-56 drop-shadow-2xl sm:h-72 sm:w-72" aria-hidden="true" />
+            </div>
+          )}
+          <div className="absolute bottom-6 left-1/2 w-max -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center text-dusk-900 shadow-warm-lg">
+            <p className="font-heading text-lg font-semibold leading-tight">{anfitriona.nombre}</p>
+            <p className="text-sm text-sand-800">{anfitriona.cargo}</p>
+          </div>
+        </div>
+      </Contenedor>
+    </section>
+  );
+}
+
+export function PasosInscripcion() {
+  const { diaMin, hora } = datosDeFecha();
+  return (
+    <section className="bg-dusk-soft py-14 lg:py-20">
+      <Contenedor className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <div>
             <Paso n={1} texto="Mira el video" />
             <VideoCecilia
               mp4={WEBINAR.video.mp4}
@@ -105,7 +144,7 @@ export function Heroe() {
               titulo="Mensaje de bienvenida de Cecilia"
             />
           </div>
-          <ul className="mt-6 grid gap-2.5 text-base text-sand-900 opacity-0 animate-fade-rise stagger-4 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-2.5 text-base text-sand-900 sm:grid-cols-3">
             {[
               { Icono: CalendarIcon, t: diaMin && hora ? mayuscula(diaMin) : "Fecha por confirmar", d: diaMin && hora ? `${hora} h, hora de Chile` : "Te avisamos por correo" },
               { Icono: PeopleIcon, t: "100% online y gratis", d: "Desde tu celular o computador" },
@@ -122,7 +161,7 @@ export function Heroe() {
           </ul>
         </div>
 
-        <div className="space-y-5 opacity-0 animate-fade-rise stagger-2 lg:sticky lg:top-6">
+        <div className="space-y-5 lg:sticky lg:top-6">
           {WEBINAR.fechaISO && (
             <div className="rounded-4xl bg-white/60 p-5 ring-1 ring-sand-300">
               <p className="mb-3 text-sm font-bold uppercase tracking-wide text-dusk-700">
@@ -381,7 +420,7 @@ export function CapituloGuia() {
 
 export function CapituloCamino() {
   return (
-    <section className="bg-sand-100 py-20 lg:py-28">
+    <section id="programa" className="scroll-mt-20 bg-sand-100 py-20 lg:py-28">
       <Contenedor className="max-w-4xl">
         <div className="aparecer text-center">
           <div className="flex justify-center"><Capitulo n="5" titulo="El camino" /></div>
