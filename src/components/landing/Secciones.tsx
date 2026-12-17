@@ -488,7 +488,7 @@ export function CierreYContacto() {
   );
 }
 
-export function PieDePagina() {
+export function PieDePagina({ avisoMeta = false }: { avisoMeta?: boolean }) {
   return (
     <footer className="bg-dusk-900 py-12 text-dusk-100">
       <Contenedor>
@@ -502,7 +502,7 @@ export function PieDePagina() {
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-base" aria-label="Enlaces del pie">
             {ENLACES.map((e) => (
-              <a key={e.href} href={e.href} className="hover:text-white">
+              <a key={e.href} href={`/${e.href}`} className="hover:text-white">
                 {e.texto}
               </a>
             ))}
@@ -516,6 +516,12 @@ export function PieDePagina() {
           <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           Griyo es una inteligencia artificial de compañía. No es un servicio médico ni de urgencia y no entrega diagnósticos. En una emergencia llama al 131 (SAMU).
         </p>
+        {/* Meta pide este aviso en las páginas que reciben tráfico de sus anuncios. */}
+        {avisoMeta && (
+          <p className="mt-4 text-xs leading-relaxed text-dusk-300">
+            Este sitio no forma parte de Facebook ni de Meta Platforms, Inc., y no está respaldado por Facebook ni por Meta de ninguna manera. Facebook e Instagram son marcas registradas de Meta Platforms, Inc.
+          </p>
+        )}
       </Contenedor>
     </footer>
   );

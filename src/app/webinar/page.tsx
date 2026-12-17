@@ -47,7 +47,7 @@ export default function PaginaWebinar() {
         <CierreInscripcion />
         <PreguntasWebinar />
       </main>
-      <PieDePagina />
+      <PieDePagina avisoMeta />
       <BarraFija texto="Reservar mi cupo gratis" />
     </>
   );
