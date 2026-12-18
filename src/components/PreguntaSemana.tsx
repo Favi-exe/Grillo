@@ -7,6 +7,7 @@ import { preguntaDeLaSemana } from "@/lib/preguntasSemana";
 import { HeartIcon, MicIcon, SendIcon, CheckIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import CorazonesSubiendo from "@/components/ilustraciones/Corazones";
+import TarjetaLineaAyuda from "@/components/TarjetaLineaAyuda";
 
 function claveSemana(): string {
   const inicioAno = new Date(new Date().getFullYear(), 0, 1);
@@ -21,6 +22,7 @@ export default function PreguntaSemana() {
   const [respuesta, setRespuesta] = useState("");
   const [replica, setReplica] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [riesgo, setRiesgo] = useState<{ familiaAvisada: boolean } | null>(null);
 
   const { disponible: sttDisponible, escuchando, transcripcion, iniciar, detener } =
     useSpeechRecognition("es-419");
@@ -30,8 +32,8 @@ export default function PreguntaSemana() {
   }, []);
 
   useEffect(() => {
-    if (!escuchando && transcripcion) setRespuesta(transcripcion);
-  }, [escuchando, transcripcion]);
+    if (transcripcion) setRespuesta(transcripcion);
+  }, [transcripcion]);
 
   async function enviar() {
     if (!respuesta.trim() || enviando) return;
@@ -47,6 +49,7 @@ export default function PreguntaSemana() {
       });
       const data = await res.json();
       setReplica(data.reply ?? null);
+      if (data.riesgo) setRiesgo(data.riesgo);
       localStorage.setItem(claveSemana(), "1");
       setRespondida(true);
     } catch (err) {
@@ -58,6 +61,7 @@ export default function PreguntaSemana() {
 
   if (respondida) {
     return (
+      <>
       <div className="relative w-full max-w-2xl mx-auto mb-6 bg-white rounded-3xl shadow-warm-sm p-5 flex items-start gap-4 animate-pop-in">
         <CorazonesSubiendo />
         <GriyoMascota estado="feliz" className="w-14 h-14 shrink-0" />
@@ -68,6 +72,10 @@ export default function PreguntaSemana() {
           {replica && <p className="text-sand-700">{replica}</p>}
         </div>
       </div>
+      {riesgo && (
+        <TarjetaLineaAyuda familiaAvisada={riesgo.familiaAvisada} onCerrar={() => setRiesgo(null)} />
+      )}
+      </>
     );
   }
 

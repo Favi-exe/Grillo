@@ -10,6 +10,7 @@ import { contarPalabras } from "@/lib/voz/metricas";
 import { MicIcon, SendIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import { ParejaSaludando } from "@/components/ilustraciones/Escenas";
+import TarjetaLineaAyuda from "@/components/TarjetaLineaAyuda";
 
 type Estado = "idle" | "escuchando" | "pensando" | "hablando";
 
@@ -77,6 +78,7 @@ export default function VoiceChat() {
   const [historia, setHistoria] = useState<ChatMessage[]>([]);
   const [estado, setEstado] = useState<Estado>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [riesgo, setRiesgo] = useState<{ familiaAvisada: boolean } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const finRef = useRef<HTMLDivElement | null>(null);
 
@@ -131,7 +133,7 @@ export default function VoiceChat() {
 
   useEffect(() => {
     finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [historia, estado]);
+  }, [historia, estado, transcripcion]);
 
   // Conversación "audio por audio": si el último mensaje lo mandaste
   // hablando, apenas Griyo termina de responder volvemos a escuchar solos,
@@ -169,6 +171,12 @@ export default function VoiceChat() {
       if (!res.ok) throw new Error(`Chat respondió ${res.status}`);
       const data = await res.json();
       setHistoria(data.historia);
+      if (data.riesgo) {
+        setRiesgo(data.riesgo);
+        // Tras una frase de riesgo, Griyo no vuelve a abrir el micrófono solo:
+        // la persona tiene que poder mirar la tarjeta de ayuda con calma.
+        ultimoMensajeFueVoz.current = false;
+      }
       await reproducirRespuesta(data.reply as string);
     } catch (err) {
       console.error(err);
@@ -236,7 +244,7 @@ export default function VoiceChat() {
 
   const textoBoton =
     estado === "escuchando"
-      ? "Te escucho..."
+      ? "Te escucho... toca al terminar"
       : estado === "pensando"
       ? "Pensando..."
       : estado === "hablando"
@@ -266,6 +274,11 @@ export default function VoiceChat() {
           {historia.map((m, i) => (
             <MessageBubble key={i} m={m} />
           ))}
+          {escuchando && transcripcion && (
+            <div className="max-w-[85%] self-end px-5 py-3.5 rounded-3xl rounded-br-lg bg-ember-100 text-sand-900 text-lg leading-relaxed border-2 border-dashed border-ember-300" aria-live="polite">
+              {transcripcion}…
+            </div>
+          )}
           {estado === "pensando" && <ThinkingDots />}
           <div ref={finRef} />
         </div>
@@ -336,6 +349,10 @@ export default function VoiceChat() {
           </p>
         </div>
       </div>
+
+      {riesgo && (
+        <TarjetaLineaAyuda familiaAvisada={riesgo.familiaAvisada} onCerrar={() => setRiesgo(null)} />
+      )}
 
       <form onSubmit={handleEnvioTexto} className="w-full mt-6 flex gap-2">
         <input

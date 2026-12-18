@@ -4,6 +4,7 @@ import { getAbuelo, createConversacion, contarConversacionesDesde } from "@/lib/
 import { AuthError, requireAbueloAccess } from "@/lib/auth/server";
 import { chequearYAvisarAnimo } from "@/lib/animo";
 import { sanitizarMetricasVoz } from "@/lib/voz/metricas";
+import { avisarRiesgoAFamilia, detectarRiesgo, notaDeRiesgoParaIA, respuestaDeRiesgo } from "@/lib/riesgo";
 import type { ChatMessage } from "@/lib/types";
 
 // Techo de mensajes por persona mayor en una ventana móvil de 24hs — para no
@@ -35,9 +36,21 @@ export async function POST(req: NextRequest) {
     const usoReciente = await contarConversacionesDesde(abueloId, desde);
     const alcanzoElLimite = usoReciente >= LIMITE_MENSAJES_24HS;
 
+    // Se revisa antes que el límite diario y que la IA: una frase de riesgo
+    // nunca puede recibir "hoy ya charlamos bastante" ni depender del saldo.
+    const riesgo = detectarRiesgo(mensaje);
+    let familiaAvisada = false;
+    if (riesgo) {
+      try {
+        familiaAvisada = await avisarRiesgoAFamilia(abueloId);
+      } catch (err) {
+        console.error("[chat] fallo avisando riesgo a la familia:", err);
+      }
+    }
+
     // No hay cuenta de auth para el abuelo — "creado_por" usa su propio
     // abuelo_id como sentinel de "esto lo pidió él mismo por voz".
-    const result: ChatResult = alcanzoElLimite
+    let result: ChatResult = alcanzoElLimite
       ? {
           reply: "Hoy ya charlamos bastante. Descansemos un poco y seguimos mañana, ¿te parece?",
           toolCalls: [],
@@ -48,8 +61,12 @@ export async function POST(req: NextRequest) {
           abuelo.nombre,
           abuelo.notas_generales,
           historia ?? [],
-          mensaje
+          riesgo ? `${mensaje}\n\n${notaDeRiesgoParaIA(familiaAvisada)}` : mensaje
         );
+    // Las respuestas simuladas o de límite no saben contener una crisis.
+    if (riesgo && result.fuente !== "real") {
+      result = { ...result, reply: respuestaDeRiesgo(familiaAvisada) };
+    }
 
     const nuevaHistoria: ChatMessage[] = [
       ...(historia ?? []),
@@ -90,6 +107,7 @@ export async function POST(req: NextRequest) {
       toolCalls: result.toolCalls,
       fuente: result.fuente,
       historia: nuevaHistoria,
+      ...(riesgo ? { riesgo: { familiaAvisada } } : {}),
     });
   } catch (err) {
     if (err instanceof AuthError) {
