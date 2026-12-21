@@ -11,7 +11,10 @@ const VOCES_POR_DEFECTO: Record<AvatarId, string> = {
   hernan: "hdxjKAOPVXS5PaqBjgEz", // José Rivera: hombre, cálido y narrativo
   carmen: "EXAVITQu4vr4xnSDxMaL", // Sarah: mujer, serena (voz de la biblioteca base)
   jorge: "l1zE9xgNpUTaQCZzpNJa", // Alberto Rodríguez: hombre, claro y narrativo
+  mateo: "9ZVfdvBemUaGEWZgCiv0", // Mateo: hombre chileno, tranquilo y conversacional
+  elena: "prblQcKOdF08ozhxP2mk", // Angela: mujer chilena, cálida y serena
   sol: "F3pPb09f6SpwgQJHax6h", // Liz: mujer joven, luminosa
+  cata: "6Gr4AVmTax1pMJO0lHRK", // Catalina: mujer joven chilena, conversacional
   tomas: "bIHbv24MWmeRgasZH58o", // Will: hombre joven, relajado
 };
 

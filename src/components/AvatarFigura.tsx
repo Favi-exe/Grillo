@@ -4,6 +4,9 @@ import Abuelo from "@/components/ilustraciones/Abuelo";
 import Carmen from "@/components/ilustraciones/Carmen";
 import Jorge from "@/components/ilustraciones/Jorge";
 import Sol from "@/components/ilustraciones/Sol";
+import Mateo from "@/components/ilustraciones/Mateo";
+import Elena from "@/components/ilustraciones/Elena";
+import Cata from "@/components/ilustraciones/Cata";
 import Tomas from "@/components/ilustraciones/Tomas";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import type { AvatarId } from "@/lib/avatares";
@@ -23,6 +26,12 @@ export default function AvatarFigura({
       return <Carmen saludando={saludando} {...props} />;
     case "jorge":
       return <Jorge saludando={saludando} {...props} />;
+    case "mateo":
+      return <Mateo saludando={saludando} {...props} />;
+    case "elena":
+      return <Elena saludando={saludando} {...props} />;
+    case "cata":
+      return <Cata saludando={saludando} {...props} />;
     case "sol":
       return <Sol saludando={saludando} {...props} />;
     case "tomas":

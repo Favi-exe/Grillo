@@ -2,7 +2,7 @@
 // solo una cara, un nombre y una voz: Griyo sigue siendo el grillo y la marca.
 // Este archivo no tiene nada del servidor, así que lo usan el cliente y la API.
 
-export type AvatarId = "griyo" | "rosa" | "hernan" | "carmen" | "jorge" | "sol" | "tomas";
+export type AvatarId = "griyo" | "rosa" | "hernan" | "carmen" | "jorge" | "mateo" | "elena" | "sol" | "cata" | "tomas";
 
 export type EdadAvatar = "mayor" | "adulta" | "joven" | "grillo";
 
@@ -35,7 +35,10 @@ export const AVATARES: AvatarInfo[] = [
   { id: "hernan", nombre: "Hernán", voz: "Voz de hombre, grave y tranquila", edad: "mayor", halo: "bg-gold-400/30", frase: juntoAGriyo("Hernán"), audio: "/voces/hernan.mp3" },
   { id: "carmen", nombre: "Carmen", voz: "Voz de mujer, serena y cercana", edad: "adulta", halo: "bg-ember-200/60", frase: juntoAGriyo("Carmen"), audio: "/voces/carmen.mp3" },
   { id: "jorge", nombre: "Jorge", voz: "Voz de hombre, clara y pausada", edad: "adulta", halo: "bg-dusk-200/60", frase: juntoAGriyo("Jorge"), audio: "/voces/jorge.mp3" },
+  { id: "mateo", nombre: "Mateo", voz: "Voz de hombre, tranquila y cercana", edad: "adulta", halo: "bg-sand-300", frase: juntoAGriyo("Mateo"), audio: "/voces/mateo.mp3" },
+  { id: "elena", nombre: "Elena", voz: "Voz de mujer, cálida y serena", edad: "adulta", halo: "bg-dusk-300/40", frase: juntoAGriyo("Elena"), audio: "/voces/elena.mp3" },
   { id: "sol", nombre: "Sol", voz: "Voz de mujer joven, luminosa", edad: "joven", halo: "bg-gold-400/40", frase: juntoAGriyo("Sol"), audio: "/voces/sol.mp3" },
+  { id: "cata", nombre: "Cata", voz: "Voz de mujer joven, simpática y clara", edad: "joven", halo: "bg-ember-300/40", frase: juntoAGriyo("Cata"), audio: "/voces/cata.mp3" },
   { id: "tomas", nombre: "Tomás", voz: "Voz de hombre joven, amable", edad: "joven", halo: "bg-clay-400/20", frase: juntoAGriyo("Tomás"), audio: "/voces/tomas.mp3" },
 ];
 

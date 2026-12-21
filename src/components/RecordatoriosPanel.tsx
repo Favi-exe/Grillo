@@ -5,7 +5,8 @@ import { fetchAbuelo } from "@/lib/auth/fetchConAuth";
 import type { Recordatorio } from "@/lib/types";
 import { TipoRecordatorioIcon, TIPO_INFO } from "@/components/TipoRecordatorioIcon";
 import { BellIcon, CheckIcon } from "@/components/icons";
-import Abuela from "@/components/ilustraciones/Abuela";
+import AvatarFigura from "@/components/AvatarFigura";
+import { AVATAR_POR_DEFECTO, type AvatarId } from "@/lib/avatares";
 
 function horaActual(): string {
   const now = new Date();
@@ -30,7 +31,13 @@ const RecordatorioItem = memo(function RecordatorioItem({ r }: { r: Recordatorio
   );
 });
 
-export default function RecordatoriosPanel() {
+export default function RecordatoriosPanel({
+  avatar = AVATAR_POR_DEFECTO,
+  conAbuelitos = false,
+}: {
+  avatar?: AvatarId;
+  conAbuelitos?: boolean;
+} = {}) {
   const [recordatorios, setRecordatorios] = useState<Recordatorio[]>([]);
   const [aviso, setAviso] = useState<Recordatorio | null>(null);
 
@@ -96,7 +103,11 @@ export default function RecordatoriosPanel() {
         <h2 className="font-heading text-xl font-semibold text-sand-900">
           Tus recordatorios de hoy
         </h2>
-        <Abuela saludando className="w-20 h-auto shrink-0 -mb-1" />
+        <AvatarFigura
+          id={avatar === "griyo" && conAbuelitos ? "rosa" : avatar}
+          saludando
+          className="w-20 h-auto shrink-0 -mb-1"
+        />
       </div>
       {recordatorios.length === 0 ? (
         <p className="text-sand-700 text-lg">No tienes recordatorios activos todavía.</p>

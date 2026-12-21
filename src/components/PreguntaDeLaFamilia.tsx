@@ -13,7 +13,7 @@ import CorazonesSubiendo from "@/components/ilustraciones/Corazones";
 // preguntas que su familia dejó armadas. Responde escribiendo o por voz; la
 // respuesta pasa por el chat de Griyo, así queda guardada como memoria del
 // libro igual que cualquier otra historia.
-export default function PreguntaDeLaFamilia() {
+export default function PreguntaDeLaFamilia({ avatar }: { avatar?: string } = {}) {
   const [pendientes, setPendientes] = useState<PreguntaFamilia[]>([]);
   const [respuesta, setRespuesta] = useState("");
   const [replica, setReplica] = useState<string | null>(null);
@@ -44,17 +44,17 @@ export default function PreguntaDeLaFamilia() {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto }),
+        body: JSON.stringify({ texto, avatar }),
       });
       const data = await res.json();
       if (data.audioBase64) {
         await new Audio(`data:${data.mimeType};base64,${data.audioBase64}`).play();
         return;
       }
+      if (data.useBrowserTTS && ttsDisponible) hablar(texto);
     } catch (err) {
       console.error("[PreguntaDeLaFamilia tts]", err);
     }
-    if (ttsDisponible) hablar(texto);
   }
 
   async function enviar() {

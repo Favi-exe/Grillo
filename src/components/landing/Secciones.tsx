@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { botonPrimario, botonSecundario, Contenedor, Etiqueta } from "./base";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
-import { AbuelitoSolo } from "@/components/ilustraciones/Escenas";
+import AvatarFigura from "@/components/AvatarFigura";
+import { AVATARES } from "@/lib/avatares";
 import {
   AlertIcon,
   BellIcon,
@@ -218,8 +219,21 @@ export function Problema() {
           </ul>
         </div>
         <div className="aparecer rounded-5xl bg-gradient-to-b from-sand-200 to-sand-300 p-6 shadow-warm-lg">
-          <AbuelitoSolo tipo="abuela" className="mx-auto w-full max-w-sm" />
-          <p className="mt-2 text-center font-heading text-lg font-semibold text-dusk-800">Con Griyo, siempre hay alguien que la escucha.</p>
+          <ul className="grid grid-cols-5 gap-x-1 gap-y-3 sm:gap-x-2">
+            {AVATARES.map((av, n) => (
+              <li key={av.id} className="text-center">
+                <div
+                  className="flex aspect-[200/230] items-end overflow-hidden [&_.animate-wave-hand]:[animation-delay:var(--retraso)]"
+                  style={{ "--retraso": `-${(n * 0.7).toFixed(1)}s` } as React.CSSProperties}
+                >
+                  <AvatarFigura id={av.id} saludando className="h-auto w-full" />
+                </div>
+                <p className="-mt-1 font-heading text-sm font-semibold text-dusk-800 sm:text-base">{av.nombre}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center font-heading text-lg font-semibold text-dusk-800">Con Griyo, siempre hay alguien que escucha.</p>
+          <p className="mt-1 text-center text-base text-sand-800">Cada persona elige la cara y la voz que más le gusta para conversar.</p>
         </div>
       </Contenedor>
     </section>

@@ -211,15 +211,14 @@ export default function VoiceChat({
         return;
       }
 
-      if (ttsDisponible) {
+      if (data.useBrowserTTS && ttsDisponible) {
         hablar(texto);
       } else {
         setEstado("idle");
       }
     } catch (err) {
       console.error("[tts]", err);
-      if (ttsDisponible) hablar(texto);
-      else setEstado("idle");
+      setEstado("idle");
     }
   }
 

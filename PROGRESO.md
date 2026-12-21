@@ -5,7 +5,12 @@ aproximados (hora local de la máquina, 2026-08-06).
 
 ## Sesión 25 — Avatar y voz elegibles, configuración, titular y usuario, documento de venta
 
-- **Avatar y voz** (21 de dic.): 7 caras con su voz de ElevenLabs (Griyo, Rosa, Hernán, Carmen, Jorge, Sol, Tomás).
+- **Avatar y voz** (21 de dic.): 10 caras con su voz de ElevenLabs (Griyo, Rosa, Hernán, Carmen, Jorge, Mateo, Elena, Sol, Cata, Tomás).
+- **Voz que cambiaba** (21 de dic.): ElevenLabs limita las peticiones simultáneas de la cuenta (429 `concurrent_limit_exceeded`) y `/api/tts` caía a la voz del navegador.
+  Ahora reintenta, guarda en memoria los textos cortos y, con la clave cargada, nunca habla con la voz del navegador (si falla, queda en silencio). En
+  `/registro-mayor` el audio bloqueado por el navegador se reproduce con el primer toque y el aviso final usa la voz del avatar elegido.
+  Mateo (trabajador), Elena (de la casa) y Cata (estudiante) usan voces chilenas de la biblioteca de ElevenLabs, que se agregaron a la
+  cuenta (Mateo, Angela y Catalina); sus audios de muestra están en `public/voces`.
   Catálogo en `src/lib/avatares.ts`; voces en `src/lib/voces.ts` (cambiables con `ELEVENLABS_VOICE_<AVATAR>`).
   `/api/tts` acepta `avatar`. Se elige en un **carrusel que se desliza** (`SelectorAvatar`): cada avatar dice su frase de
   muestra (audios ya generados en `public/voces/*.mp3`, no gastan voz). Aparece como paso del alta de la cuenta

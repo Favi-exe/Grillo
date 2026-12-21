@@ -139,7 +139,7 @@ export default function AbueloPage() {
       </div>
 
       <div className="opacity-0 animate-fade-rise stagger-1">
-        <PreguntaDeLaFamilia />
+        <PreguntaDeLaFamilia avatar={avatar} />
       </div>
 
       <div className="opacity-0 animate-fade-rise stagger-1">
@@ -150,7 +150,7 @@ export default function AbueloPage() {
         <VoiceChat avatar={avatar} conAbuelitos={conAbuelitos} />
       </div>
       <div className="opacity-0 animate-fade-rise stagger-3">
-        <RecordatoriosPanel />
+        <RecordatoriosPanel avatar={avatar} conAbuelitos={conAbuelitos} />
       </div>
       <div className="mt-6 opacity-0 animate-fade-rise stagger-3">
         <FotosLegado modo="abuelo" />

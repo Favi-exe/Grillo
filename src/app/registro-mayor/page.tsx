@@ -7,7 +7,7 @@ import { esEmailValido, formatearTelefono, normalizarTelefono } from "@/lib/auth
 import { useSpeechSynthesis } from "@/hooks/useSpeechSynthesis";
 import { CheckIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
-import { ParejaSaludando } from "@/components/ilustraciones/Escenas";
+import GrupoAvatares from "@/components/GrupoAvatares";
 import CasillaConsentimiento from "@/components/CasillaConsentimiento";
 import PasoAvatar from "@/components/PasoAvatar";
 import { useAvatarElegido } from "@/hooks/useAvatarElegido";
@@ -37,14 +37,14 @@ export default function RegistroMayorPage() {
   const [passwordGenerada, setPasswordGenerada] = useState<string | null>(null);
   const [narrando, setNarrando] = useState(false);
 
-  const { elegir: elegirAvatar } = useAvatarElegido(null, "abuelo");
+  const { avatar, elegir: elegirAvatar } = useAvatarElegido(null, "abuelo");
   const { disponible: ttsDisponible, hablar } = useSpeechSynthesis("es-419");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Misma voz cálida (ElevenLabs) que usa el chat principal — antes esta
   // pantalla usaba directo la síntesis nativa del navegador, que suena
   // robótica y es la primera voz que escucha la persona al crear su cuenta.
-  async function narrar(texto: string) {
+  async function narrar(texto: string, avatarVoz?: string) {
     // La mascota mueve la boca mientras Griyo habla.
     setNarrando(true);
     const parar = setTimeout(() => setNarrando(false), Math.min(9000, 1500 + texto.length * 70));
@@ -52,7 +52,7 @@ export default function RegistroMayorPage() {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto }),
+        body: JSON.stringify({ texto, avatar: avatarVoz }),
       });
       const data = await res.json();
       if (data.audioBase64) {
@@ -63,17 +63,28 @@ export default function RegistroMayorPage() {
           clearTimeout(parar);
           setNarrando(false);
         };
-        await audio.play();
+        try {
+          await audio.play();
+        } catch {
+          // Sin gesto previo el navegador bloquea el audio: se reproduce con el primer toque,
+          // en vez de cambiar a otra voz.
+          const alTocar = () => {
+            if (audioRef.current === audio) void audio.play().catch(() => {});
+          };
+          window.addEventListener("pointerdown", alTocar, { once: true });
+          window.addEventListener("keydown", alTocar, { once: true });
+        }
         return;
       }
+      // Solo se habla con la voz del navegador cuando el servidor no tiene voz real configurada.
+      if (data.useBrowserTTS && ttsDisponible) hablar(texto);
     } catch (err) {
       console.error("[registro-mayor tts]", err);
     }
-    if (ttsDisponible) hablar(texto);
   }
 
   useEffect(() => {
-    narrar(NARRACION[paso]);
+    narrar(NARRACION[paso], avatar);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paso]);
 
@@ -113,7 +124,7 @@ export default function RegistroMayorPage() {
       <div className="w-full max-w-md bg-white rounded-4xl p-7 shadow-warm-lg animate-pop-in">
         {paso === "intro" && (
           <div className="flex flex-col gap-5 text-center">
-            <ParejaSaludando className="w-56 mx-auto -mb-2" />
+            <GrupoAvatares ids={["rosa", "mateo", "elena", "cata", "hernan"]} className="mx-auto -mb-2" />
             <h1 className="font-heading text-3xl font-semibold text-sand-900">
               ¡Hola! Soy Griyo 🦗
             </h1>

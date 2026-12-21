@@ -23,9 +23,12 @@ import ConsentimientoGate from "@/components/ConsentimientoGate";
 import OnboardingPerfil from "@/components/OnboardingPerfil";
 import OnboardingAbuelo from "@/components/OnboardingAbuelo";
 import { LogOutIcon } from "@/components/icons";
-import type { Abuelo, Usuario } from "@/lib/types";
 import BotonConfiguracion from "@/components/BotonConfiguracion";
 
+import AvatarFigura from "@/components/AvatarFigura";
+import { useAvatarElegido } from "@/hooks/useAvatarElegido";
+import { infoDeAvatar } from "@/lib/avatares";
+import type { Abuelo, Usuario } from "@/lib/types";
 const RecordatoriosFamiliar = dynamic(() => import("@/components/RecordatoriosFamiliar"), {
   loading: () => (
     <div className="bg-white rounded-3xl shadow-warm-sm p-5 h-40 animate-pulse" aria-hidden="true" />
@@ -40,6 +43,7 @@ export default function FamiliaPage() {
   const [usuario, setUsuario] = useState<Usuario | null>(null);
   const [abuelo, setAbuelo] = useState<Abuelo | null>(null);
 
+  const { avatar } = useAvatarElegido(abuelo?.avatar, "familiar");
   const cargarPerfil = useCallback(async () => {
     const activa = await haySesionActiva();
     if (!activa) {
@@ -95,18 +99,25 @@ export default function FamiliaPage() {
     <main className="min-h-screen bg-sand-200 px-4 py-8">
       <ConsentimientoGate />
       <div className="max-w-3xl mx-auto flex items-center justify-between mb-6 opacity-0 animate-fade-rise">
-        <div>
-          <h1 className="font-heading text-3xl font-semibold text-sand-900">
-            Vista familiar — {abuelo?.nombre}
-          </h1>
-          <p className="text-sand-700 text-lg mb-1">
-            Hola {usuario?.nombre}, aquí está lo que Griyo fue guardando
-          </p>
-          <EstadoCarlos nombre={abuelo?.nombre ?? ""} />
-          <p className="text-sand-700 text-base mb-1">
-            <span className="font-semibold text-sand-900">Titular:</span> {usuario?.nombre} ·{" "}
-            <span className="font-semibold text-sand-900">Usuario:</span> {abuelo?.nombre}
-          </p>
+        <div className="flex min-w-0 items-center gap-4">
+          <span
+            className={`flex h-20 w-20 shrink-0 items-end justify-center overflow-hidden rounded-full ${infoDeAvatar(avatar).halo}`}
+          >
+            <AvatarFigura id={avatar} saludando className="h-[88%] w-[88%]" />
+          </span>
+          <div className="min-w-0">
+            <h1 className="font-heading text-3xl font-semibold text-sand-900">
+              Vista familiar — {abuelo?.nombre}
+            </h1>
+            <p className="text-sand-700 text-lg mb-1">
+              Hola {usuario?.nombre}, aquí está lo que Griyo fue guardando
+            </p>
+            <p className="text-sand-700 text-base mb-1">
+              <span className="font-semibold text-sand-900">Titular:</span> {usuario?.nombre} ·{" "}
+              <span className="font-semibold text-sand-900">Usuario:</span> {abuelo?.nombre}
+            </p>
+            <EstadoCarlos nombre={abuelo?.nombre ?? ""} />
+          </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <BotonConfiguracion href="/familia/configuracion" />
