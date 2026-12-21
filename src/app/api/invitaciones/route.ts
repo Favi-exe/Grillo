@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
 
     const abuelo = await getAbuelo(abueloId);
     if (!abuelo) {
-      return NextResponse.json({ error: "Persona mayor no encontrada" }, { status: 404 });
+      return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
     }
 
     const origin = req.nextUrl.origin;

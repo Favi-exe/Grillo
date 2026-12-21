@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const { abueloId } = await requireFamiliarConAbuelo(req);
     const abuelo = await getAbuelo(abueloId);
     if (!abuelo) {
-      return NextResponse.json({ error: "Persona mayor no encontrada" }, { status: 404 });
+      return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
     }
     const dias = Number(req.nextUrl.searchParams.get("dias") ?? 30);
     const seguimiento = await construirSeguimiento(abueloId, abuelo.nombre, Number.isFinite(dias) ? dias : 30);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito_Sans } from "next/font/google";
 import AvisoActualizacion from "@/components/AvisoActualizacion";
+import AplicarPreferencias from "@/components/AplicarPreferencias";
 import "./globals.css";
 
 // Autoalojadas vía next/font: se subsetean y sirven localmente en el build,
@@ -20,8 +21,9 @@ const nunitoSans = Nunito_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.griyo.cl"),
   title: "Griyo — tu compañía de cada día",
-  description: "Asistente de IA de compañía y Legado Vivo para adultos mayores",
+  description: "Asistente de IA de compañía por voz y Legado Vivo",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

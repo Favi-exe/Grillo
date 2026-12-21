@@ -131,6 +131,14 @@ export const localStore = {
   getAbuelo(id: string): Abuelo | undefined {
     return ensureDb().abuelos.find((a) => a.id === id);
   },
+  updateAbuelo(id: string, patch: Partial<Pick<Abuelo, "avatar">>): Abuelo | undefined {
+    const db = ensureDb();
+    const idx = db.abuelos.findIndex((a) => a.id === id);
+    if (idx === -1) return undefined;
+    db.abuelos[idx] = { ...db.abuelos[idx], ...patch };
+    save(db);
+    return db.abuelos[idx];
+  },
   createAbuelo(input: Omit<Abuelo, "id" | "created_at">): Abuelo {
     const db = ensureDb();
     const nuevo: Abuelo = { ...input, id: randomUUID(), created_at: new Date().toISOString() };

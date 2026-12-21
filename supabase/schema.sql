@@ -372,3 +372,26 @@ grant all on suscripciones_mp to service_role;
 alter table suscripciones_mp add column if not exists cuotas_total integer not null default 1 check (cuotas_total > 0);
 alter table suscripciones_mp add column if not exists cuotas_pagadas integer not null default 0 check (cuotas_pagadas >= 0);
 alter table suscripciones_mp add column if not exists abono_meses integer not null default 0 check (abono_meses >= 0);
+
+-- ----------------------------------------------------------------------
+-- Cierre del acceso directo a las tablas (diciembre 2026, auditoría GRY-02).
+-- El navegador solo usa Supabase Auth; todos los datos pasan por /api/* con
+-- la service role. Con los permisos anteriores, cualquier cuenta podía hacer
+-- PATCH /rest/v1/usuarios con la clave anónima y cambiar su propio abuelo_id
+-- (o su rol), quedando vinculada a la persona mayor de otra familia.
+-- Para un proyecto ya desplegado, correr solo este bloque en el SQL editor.
+-- ----------------------------------------------------------------------
+
+revoke all on all tables in schema public from anon, authenticated;
+revoke all on all sequences in schema public from anon, authenticated;
+
+drop policy if exists usuarios_editar_propio on usuarios;
+drop policy if exists abuelos_editar_mi_familia on abuelos;
+drop policy if exists abuelos_crear on abuelos;
+
+-- ========================================================================
+-- Cara y voz de Griyo (avatar elegible)
+-- Pegar en el SQL editor de Supabase. Solo agrega una columna opcional:
+-- sin ella la elección se guarda igual en el dispositivo (localStorage).
+-- ========================================================================
+alter table abuelos add column if not exists avatar text;

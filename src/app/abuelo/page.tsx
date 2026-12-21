@@ -15,9 +15,12 @@ import RegistroAnimoAbuelo from "@/components/RegistroAnimoAbuelo";
 import PreguntaSemana from "@/components/PreguntaSemana";
 import PreguntaDeLaFamilia from "@/components/PreguntaDeLaFamilia";
 import FotosLegado from "@/components/FotosLegado";
-import InvitarFamiliar from "@/components/InvitarFamiliar";
 import { CricketMark } from "@/components/icons";
 import { ParejaSaludando } from "@/components/ilustraciones/Escenas";
+import BotonConfiguracion from "@/components/BotonConfiguracion";
+import AvatarFigura from "@/components/AvatarFigura";
+import { useAvatarElegido } from "@/hooks/useAvatarElegido";
+import { infoDeAvatar, usaIlustracionDeAbuelitos } from "@/lib/avatares";
 import type { Abuelo } from "@/lib/types";
 
 function fechaLegible(): string {
@@ -35,6 +38,8 @@ export default function AbueloPage() {
   const router = useRouter();
   const [estado, setEstado] = useState<Estado>("cargando");
   const [abuelo, setAbuelo] = useState<Abuelo | null>(null);
+  const { avatar } = useAvatarElegido(abuelo?.avatar, "abuelo");
+  const conAbuelitos = usaIlustracionDeAbuelitos(abuelo?.fecha_nacimiento);
 
   useEffect(() => {
     // fetchAbuelo prueba el token de dispositivo y, si no hay, la sesión
@@ -87,6 +92,9 @@ export default function AbueloPage() {
   return (
     <main className="min-h-screen bg-sand-200 px-4 py-8">
       <ConsentimientoGate />
+      <div className="max-w-2xl mx-auto mb-2 flex justify-end">
+        <BotonConfiguracion href="/abuelo/configuracion" />
+      </div>
       <div className="max-w-2xl mx-auto flex items-end justify-between gap-3 mb-6 opacity-0 animate-fade-rise">
         <div className="min-w-0 pb-1">
           <h1 className="font-heading text-3xl font-semibold text-sand-900">
@@ -107,7 +115,15 @@ export default function AbueloPage() {
             No soy yo
           </button>
         </div>
-        <ParejaSaludando className="w-40 sm:w-52 shrink-0 -mb-2" />
+        {avatar !== "griyo" ? (
+          <span className={`flex h-28 w-28 sm:h-32 sm:w-32 shrink-0 items-end justify-center overflow-hidden rounded-full ${infoDeAvatar(avatar).halo}`}>
+            <AvatarFigura id={avatar} saludando className="h-24 w-24 sm:h-28 sm:w-28" />
+          </span>
+        ) : conAbuelitos ? (
+          <ParejaSaludando className="w-40 sm:w-52 shrink-0 -mb-2" />
+        ) : (
+          <AvatarFigura id="griyo" saludando className="h-28 w-28 shrink-0" />
+        )}
       </div>
 
       <div className="opacity-0 animate-fade-rise stagger-1 mb-4">
@@ -131,16 +147,13 @@ export default function AbueloPage() {
       </div>
 
       <div className="opacity-0 animate-fade-rise stagger-2">
-        <VoiceChat />
+        <VoiceChat avatar={avatar} conAbuelitos={conAbuelitos} />
       </div>
       <div className="opacity-0 animate-fade-rise stagger-3">
         <RecordatoriosPanel />
       </div>
       <div className="mt-6 opacity-0 animate-fade-rise stagger-3">
         <FotosLegado modo="abuelo" />
-      </div>
-      <div className="max-w-2xl mx-auto mt-6 opacity-0 animate-fade-rise stagger-3">
-        <InvitarFamiliar />
       </div>
       <p className="max-w-2xl mx-auto mt-8 text-center text-sm text-sand-700">
         <Link href="/privacidad" className="underline">Privacidad</Link> ·{" "}

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { AuthError, requireAbueloAccess, requireFamiliar } from "@/lib/auth/server";
-import { createAbuelo, updateUsuario, getAbuelo } from "@/lib/db";
+import { AuthError, requireAbueloAccess, requireAbueloOFamiliar, requireFamiliar } from "@/lib/auth/server";
+import { createAbuelo, updateAbuelo, updateUsuario, getAbuelo } from "@/lib/db";
+import { esAvatarId } from "@/lib/avatares";
 
 // Usado por la pantalla del abuelo (token de dispositivo o su propia
 // sesión) para saber su propio nombre/notas sin exponer nunca su abuelo_id
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
     const ctx = await requireFamiliar(req);
     if (ctx.abueloId) {
       return NextResponse.json(
-        { error: "Esta cuenta ya tiene una persona mayor vinculada." },
+        { error: "Esta cuenta ya tiene un usuario vinculado." },
         { status: 409 }
       );
     }
@@ -59,6 +60,37 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
     console.error("[api/abuelos POST]", err);
+    return NextResponse.json({ error: "Error interno" }, { status: 500 });
+  }
+}
+
+// Cambia la cara y la voz con las que Griyo acompaña. Lo pueden hacer la
+// persona mayor desde su pantalla o su familia desde /familia.
+export async function PATCH(req: NextRequest) {
+  try {
+    const { abueloId } = await requireAbueloOFamiliar(req);
+    const body = await req.json().catch(() => ({}));
+    const avatar = (body as { avatar?: unknown }).avatar;
+    if (!esAvatarId(avatar)) {
+      return NextResponse.json({ error: "Ese avatar no existe." }, { status: 400 });
+    }
+    try {
+      await updateAbuelo(abueloId, { avatar });
+    } catch (err) {
+      // Si la base aún no tiene la columna, no es un error para quien elige:
+      // la elección queda en su dispositivo hasta que se corra el SQL.
+      const code = (err as { code?: string })?.code;
+      if (code === "42703" || code === "PGRST204") {
+        return NextResponse.json({ ok: true, guardadoEnServidor: false });
+      }
+      throw err;
+    }
+    return NextResponse.json({ ok: true, guardadoEnServidor: true });
+  } catch (err) {
+    if (err instanceof AuthError) {
+      return NextResponse.json({ error: err.message }, { status: err.status });
+    }
+    console.error("[api/abuelos PATCH]", err);
     return NextResponse.json({ error: "Error interno" }, { status: 500 });
   }
 }

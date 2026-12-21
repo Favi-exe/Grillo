@@ -48,8 +48,8 @@ export default function RecuperarCuentaPage() {
             <p className="text-sand-700 text-lg">
               Si hay una cuenta con <span className="font-semibold">{identificador.trim()}</span>, te
               mandamos {canal === "whatsapp" ? "por WhatsApp" : "por correo"} un link para elegir una
-              nueva contraseña. Si la persona mayor no puede hacer este paso sola, un familiar puede
-              ayudarla.
+              nueva contraseña. Si el usuario no puede hacer este paso solo, su titular o un familiar puede
+              ayudarlo.
             </p>
             <Link href="/login" className="text-ember-700 font-semibold underline mt-2">
               Volver al login

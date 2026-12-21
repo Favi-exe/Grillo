@@ -117,7 +117,7 @@ export async function requireFamiliarConAbuelo(
 export async function requireAbueloDevice(req: NextRequest): Promise<{ abueloId: string }> {
   const token = req.headers.get("x-device-token");
   if (!token) {
-    throw new AuthError("Este dispositivo no está vinculado a ninguna persona mayor.");
+    throw new AuthError("Este dispositivo no está vinculado a ningún usuario.");
   }
   const abueloId = await getAbueloIdPorToken(token);
   if (!abueloId) {
@@ -155,7 +155,7 @@ export async function requireAbueloAccess(req: NextRequest): Promise<{ abueloId:
     }
   }
 
-  throw new AuthError("Este dispositivo no está vinculado a ninguna persona mayor.");
+  throw new AuthError("Este dispositivo no está vinculado a ningún usuario.");
 }
 
 function emailsAdmin(): string[] {

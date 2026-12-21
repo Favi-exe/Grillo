@@ -25,8 +25,15 @@ const DESCRIPCION =
 export const metadata: Metadata = {
   title: TITULO,
   description: DESCRIPCION,
-  openGraph: { title: TITULO, description: DESCRIPCION, siteName: "Griyo", locale: "es_CL", type: "website" },
-  twitter: { card: "summary", title: TITULO, description: DESCRIPCION },
+  openGraph: {
+    title: TITULO,
+    description: DESCRIPCION,
+    siteName: "Griyo",
+    locale: "es_CL",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Griyo, el grillo que acompaña" }],
+  },
+  twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: ["/og.png"] },
 };
 
 export default function PaginaWebinar() {

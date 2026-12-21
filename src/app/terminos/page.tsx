@@ -17,7 +17,7 @@ export default function TerminosPage() {
 
       <h2>1. Qué es Griyo</h2>
       <p>
-        Griyo conversa por voz con personas mayores, les recuerda medicamentos y citas, guarda sus historias en un libro y
+        Griyo conversa por voz con sus usuarios, les recuerda medicamentos y citas, guarda sus historias en un libro y
         mantiene informada a su familia. Está en etapa de desarrollo, por lo que puede cambiar o tener fallas.
       </p>
 
@@ -36,7 +36,7 @@ export default function TerminosPage() {
 
       <h2>4. Quién puede usarlo</h2>
       <p>
-        Puedes crear una cuenta si eres mayor de edad. Si vinculas a una persona mayor, declaras que cuentas con su
+        Puedes crear una cuenta si eres mayor de edad. Si contratas Griyo para otra persona (eres su titular, y ella es la usuaria), declaras que cuentas con su
         autorización o que eres su representante, y que le explicaste cómo funciona Griyo. Eres responsable de mantener la
         seguridad de tu cuenta y de los dispositivos vinculados.
       </p>
@@ -62,7 +62,7 @@ export default function TerminosPage() {
 
       <h2>8. Tus datos</h2>
       <p>
-        Puedes descargar y borrar los datos de la persona mayor desde la vista familiar, y escribirnos a{" "}
+        Puedes descargar y borrar los datos del usuario desde la vista familiar, y escribirnos a{" "}
         <a href={`mailto:${CONTACTO_PRIVACIDAD}`}>{CONTACTO_PRIVACIDAD}</a> para cualquier consulta.
       </p>
 

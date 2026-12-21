@@ -3,6 +3,34 @@
 Registro de la sesión de construcción autónoma. Todos los timestamps son
 aproximados (hora local de la máquina, 2026-08-06).
 
+## Sesión 25 — Avatar y voz elegibles, configuración, titular y usuario, documento de venta
+
+- **Avatar y voz** (21 de dic.): 7 caras con su voz de ElevenLabs (Griyo, Rosa, Hernán, Carmen, Jorge, Sol, Tomás).
+  Catálogo en `src/lib/avatares.ts`; voces en `src/lib/voces.ts` (cambiables con `ELEVENLABS_VOICE_<AVATAR>`).
+  `/api/tts` acepta `avatar`. Se elige en un **carrusel que se desliza** (`SelectorAvatar`): cada avatar dice su frase de
+  muestra (audios ya generados en `public/voces/*.mp3`, no gastan voz). Aparece como paso del alta de la cuenta
+  (`OnboardingAbuelo` para la familia, `registro-mayor` para quien se registra solo) y en Configuración.
+  La elección se guarda en `abuelos.avatar` (PATCH `/api/abuelos`) y en el dispositivo (`grillo_avatar`).
+  **Falta correr el último bloque de `supabase/schema.sql`** (`alter table abuelos add column avatar`); sin él solo vale por dispositivo.
+  Carmen y Tomás usan voces base de ElevenLabs con posible acento extranjero: escucharlas y cambiarlas si no convencen.
+  Las 5 variantes de fundadores (`ilustraciones/Fundador*`) quedan en el repo sin subir ni usar.
+- **Configuración** (tuerca arriba a la derecha): `/abuelo/configuracion` (cara y voz, tamaño del texto, invitar familiar, cerrar sesión)
+  y `/familia/configuracion` (cara y voz, hora de la charla, tamaño del texto, descargar/borrar datos, cerrar sesión). El tamaño del
+  texto escala todo (rem) y se guarda en `grillo_tamano_texto` (`src/lib/preferencias.ts`).
+- **Titular y usuario** (reunión del 18/12): titular = quien contrata y maneja la cuenta; usuario = quien conversa con Griyo. Cambiado en
+  registro, login, recuperación, admin, vista familiar, errores de la API, landing, privacidad, términos, metadatos y prompt de la IA.
+  El webinar sigue hablando de personas mayores (decisión de la reunión). La portada de `/abuelo` muestra la pareja de abuelitos solo
+  si la edad es 65+ o se desconoce. Código y base siguen con `abuelo` por dentro (no renombrar).
+- **Cobro fallido**: si Mercado Pago pausa el plan, se avisa a la familia por correo (`src/lib/pagos/avisoCobro.ts`) una sola vez.
+- **Libro**: la landing dice que el libro completo viene con el plan anual. **Imagen para compartir** `public/og.png` + `metadataBase`.
+- **Tomás**: se quitó una línea errónea en la frente (era el borde del flequillo).
+- **Documento de venta** (`Griyo_Documento_de_venta.pdf`, sin versionar): la diapositiva 8 suma un valor de referencia anual de $1.012.878
+  con precios de mercado (cuidador/a $4.000/h × 15 h al mes $720.000; libro $24.990; reloj GCare con botón de pánico $190.388;
+  Medisafe Premium US$39,99 $40.790; Daylio Premium US$35,99 $36.710; dólar a $1.020). Avisos a la familia, preguntas, señales e informe
+  quedan "incluidos" sin valor. Verificar antes de publicar: GCare varía entre fuentes, Daylio mostró solo "$", ElliQ no se pudo leer.
+- Verificado: tipos, lint, build y pantalla (escritorio y 375 px; carrusel y tamaño del texto). Sin probar con audio real ni con cuentas reales.
+- Sin hacer: verificar el teléfono con código, WhatsApp (Twilio), dominio de Resend, `ADMIN_EMAILS`, cron externo.
+
 ## Sesión 24 — Planes trimestral y anual: pago mensual con tarjeta (MercadoPago)
 
 Decisiones de Joaquín (20–21 de dic.): dos planes que se **pagan mes a mes con tarjeta** y

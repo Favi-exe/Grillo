@@ -62,6 +62,9 @@ export async function listAbuelos(): Promise<Abuelo[]> {
 export async function getAbuelo(id: string): Promise<Abuelo | undefined> {
   return usandoSupabase() ? supabaseStore.getAbuelo(id) : localStore.getAbuelo(id);
 }
+export async function updateAbuelo(id: string, patch: Partial<Pick<Abuelo, "avatar">>): Promise<Abuelo | undefined> {
+  return usandoSupabase() ? supabaseStore.updateAbuelo(id, patch) : localStore.updateAbuelo(id, patch);
+}
 export async function createAbuelo(input: Omit<Abuelo, "id" | "created_at">): Promise<Abuelo> {
   return usandoSupabase() ? supabaseStore.createAbuelo(input) : localStore.createAbuelo(input);
 }

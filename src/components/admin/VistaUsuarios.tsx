@@ -11,8 +11,8 @@ type Filtro = "todos" | "familiar" | "abuelo" | "pendiente";
 const COLUMNAS = "md:grid md:grid-cols-[minmax(0,2.2fr)_minmax(0,1.8fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-4 md:items-center";
 
 function etiquetaRol(u: UsuarioAdmin): string {
-  if (u.rol === "familiar") return "Familiar";
-  if (u.rol === "abuelo") return "Persona mayor";
+  if (u.rol === "familiar") return "Titular o familiar";
+  if (u.rol === "abuelo") return "Usuario";
   return "Sin perfil";
 }
 
@@ -57,7 +57,7 @@ function Fila({ u, onAbrir }: { u: UsuarioAdmin; onAbrir: (id: string) => void }
           </Chip>
         ) : (
           <Chip tono="alerta" icono={<AlertIcon className="w-4 h-4" />}>
-            Falta crear a la persona mayor
+            Falta crear al usuario
           </Chip>
         )}
       </div>
@@ -109,7 +109,7 @@ export default function VistaUsuarios({ resumen, onAbrirFamilia }: { resumen: Re
   const filtros: { id: Filtro; texto: string }[] = [
     { id: "todos", texto: "Todos" },
     { id: "familiar", texto: "Familiares" },
-    { id: "abuelo", texto: "Personas mayores" },
+    { id: "abuelo", texto: "Usuarios" },
     { id: "pendiente", texto: "Sin completar" },
   ];
 
@@ -119,7 +119,7 @@ export default function VistaUsuarios({ resumen, onAbrirFamilia }: { resumen: Re
         {[
           ["Cuentas registradas", resumen.totales.cuentas],
           ["Familiares", conteos.familiar],
-          ["Personas mayores con cuenta", conteos.abuelo],
+          ["Usuarios con cuenta propia", conteos.abuelo],
           ["Registros sin completar", resumen.totales.cuentasSinCompletar],
         ].map(([titulo, valor]) => (
           <Tarjeta key={titulo as string} className="!p-5">
@@ -137,7 +137,7 @@ export default function VistaUsuarios({ resumen, onAbrirFamilia }: { resumen: Re
             type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar por nombre, correo o persona mayor"
+            placeholder="Buscar por nombre, correo o usuario"
             className="w-full min-h-[48px] rounded-full border border-sand-500 bg-white pl-12 pr-4 text-base focus:outline-none focus-visible:ring-4 focus-visible:ring-ember-300"
           />
         </label>
@@ -177,7 +177,7 @@ export default function VistaUsuarios({ resumen, onAbrirFamilia }: { resumen: Re
 
       {sinCuenta.length > 0 && (
         <p className="text-sm text-sand-700 px-1">
-          {sinCuenta.length} {sinCuenta.length === 1 ? "persona mayor no tiene" : "personas mayores no tienen"} ningún familiar ni cuenta propia
+          {sinCuenta.length} {sinCuenta.length === 1 ? "usuario no tiene" : "usuarios no tienen"} ningún familiar ni cuenta propia
           vinculados, por eso no aparecen en esta lista. Las ves en la pestaña Familias.
         </p>
       )}

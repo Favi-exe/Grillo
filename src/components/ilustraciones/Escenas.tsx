@@ -32,7 +32,7 @@ function Nube({ x, y, escala = 1, opacidad = 0.85 }: { x: number; y: number; esc
  */
 export function EscenaPortada({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 460 290" role="img" aria-label="Una abuelita y un abuelito saludan junto a Griyo, el grillo" className={className}>
+    <svg viewBox="0 0 460 290" role="img" aria-label="Dos personas saludan junto a Griyo, el grillo" className={className}>
       <circle cx="230" cy="150" r="118" fill="#F6B67A" opacity="0.45" />
       <circle cx="230" cy="150" r="84" fill="#F5B76C" opacity="0.5" />
       <Nube x={70} y={60} escala={0.9} />

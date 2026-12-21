@@ -74,7 +74,7 @@ export default function LoginPage() {
             modo === "abuelo" ? "bg-dusk-700 text-white" : "text-sand-700"
           }`}
         >
-          Soy la persona mayor
+          Soy quien usa Griyo
         </button>
       </div>
 

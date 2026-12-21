@@ -19,13 +19,12 @@ import OfertaPlanAnual from "@/components/OfertaPlanAnual";
 import FotosLegado from "@/components/FotosLegado";
 import PreguntasFamilia from "@/components/PreguntasFamilia";
 import SeguimientoFamilia from "@/components/SeguimientoFamilia";
-import PreferenciaCharla from "@/components/PreferenciaCharla";
-import ControlDatos from "@/components/ControlDatos";
 import ConsentimientoGate from "@/components/ConsentimientoGate";
 import OnboardingPerfil from "@/components/OnboardingPerfil";
 import OnboardingAbuelo from "@/components/OnboardingAbuelo";
 import { LogOutIcon } from "@/components/icons";
 import type { Abuelo, Usuario } from "@/lib/types";
+import BotonConfiguracion from "@/components/BotonConfiguracion";
 
 const RecordatoriosFamiliar = dynamic(() => import("@/components/RecordatoriosFamiliar"), {
   loading: () => (
@@ -104,17 +103,24 @@ export default function FamiliaPage() {
             Hola {usuario?.nombre}, aquí está lo que Griyo fue guardando
           </p>
           <EstadoCarlos nombre={abuelo?.nombre ?? ""} />
+          <p className="text-sand-700 text-base mb-1">
+            <span className="font-semibold text-sand-900">Titular:</span> {usuario?.nombre} ·{" "}
+            <span className="font-semibold text-sand-900">Usuario:</span> {abuelo?.nombre}
+          </p>
         </div>
-        <button
-          onClick={async () => {
-            await cerrarSesionFamiliar();
-            router.push("/login");
-          }}
-          className="min-h-[48px] min-w-[48px] flex items-center gap-1.5 px-3 rounded-full text-sand-800 hover:bg-sand-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-ember-300"
-        >
-          <LogOutIcon className="w-5 h-5" />
-          <span className="text-base">Salir</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <BotonConfiguracion href="/familia/configuracion" />
+          <button
+            onClick={async () => {
+              await cerrarSesionFamiliar();
+              router.push("/login");
+            }}
+            className="min-h-[48px] min-w-[48px] flex items-center gap-1.5 px-3 rounded-full text-sand-800 hover:bg-sand-300 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-ember-300"
+          >
+            <LogOutIcon className="w-5 h-5" />
+            <span className="text-base">Salir</span>
+          </button>
+        </div>
       </div>
 
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
@@ -139,9 +145,6 @@ export default function FamiliaPage() {
         <div className="opacity-0 animate-fade-rise stagger-1">
           <DispositivosVinculados />
         </div>
-        <div className="opacity-0 animate-fade-rise stagger-1">
-          <PreferenciaCharla nombrePersona={abuelo?.nombre ?? ""} />
-        </div>
         <div className="opacity-0 animate-fade-rise stagger-2">
           <PreguntaMemoria abueloNombre={abuelo?.nombre ?? ""} />
         </div>
@@ -160,9 +163,6 @@ export default function FamiliaPage() {
         <RecordatoriosFamiliar />
         <div className="opacity-0 animate-fade-rise stagger-3">
           <PlanGriyo nombrePersona={abuelo?.nombre ?? ""} />
-        </div>
-        <div className="opacity-0 animate-fade-rise stagger-3">
-          <ControlDatos nombrePersona={abuelo?.nombre ?? ""} />
         </div>
       </div>
     </main>

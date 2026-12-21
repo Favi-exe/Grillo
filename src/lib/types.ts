@@ -15,6 +15,8 @@ export interface Abuelo {
   nombre: string;
   fecha_nacimiento?: string | null;
   notas_generales?: string | null;
+  // Cara y voz con las que Griyo acompaña (ver src/lib/avatares.ts). null = Griyo, el grillo.
+  avatar?: string | null;
   created_at: string;
 }
 

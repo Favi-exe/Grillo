@@ -96,7 +96,7 @@ export function Heroe() {
       <Contenedor className="relative grid items-center gap-12 pb-20 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pb-28 lg:pt-20">
         <div>
           <div className="opacity-0 animate-fade-rise">
-            <Etiqueta>Compañía por voz para personas mayores</Etiqueta>
+            <Etiqueta>Compañía por voz, cada día</Etiqueta>
           </div>
           <h1 className="mt-5 font-heading text-[2.45rem] font-semibold leading-[1.08] text-dusk-900 opacity-0 animate-fade-rise stagger-1 sm:text-5xl lg:text-[3.6rem]">
             Compañía <span className="subrayado-calido">cada día</span> para quien más quieres.{" "}
@@ -252,7 +252,7 @@ export function ComoFunciona() {
           <h2 className="mt-5 font-heading text-4xl font-semibold leading-tight text-dusk-900 sm:text-[2.75rem]">
             Tres pasos y Griyo ya está en casa
           </h2>
-          <p className="mt-4 text-xl text-sand-800">También puede crear su cuenta la propia persona mayor: Griyo la va guiando con su voz.</p>
+          <p className="mt-4 text-xl text-sand-800">También puede crear su cuenta el propio usuario, y entonces es su propio titular: Griyo lo va guiando con su voz.</p>
         </div>
         <ol className="mt-14 grid gap-6 lg:grid-cols-3">
           {pasos.map((p) => (
@@ -325,7 +325,7 @@ export function AsiSeVe() {
             <MarcoTelefono>
               <PantallaMayor />
             </MarcoTelefono>
-            <h3 className="mt-8 font-heading text-2xl font-semibold text-dusk-900">Lo que ve la persona mayor</h3>
+            <h3 className="mt-8 font-heading text-2xl font-semibold text-dusk-900">Lo que ve el usuario</h3>
             <p className="mx-auto mt-2 max-w-sm text-lg text-sand-800">Letra grande, pocos botones y un solo gesto: tocar y hablar.</p>
           </div>
           <div className="aparecer text-center">
@@ -363,7 +363,7 @@ export function LegadoVivo() {
               "Un libro en PDF, con capítulos por tema y las fechas de cada historia",
               "Se pueden sumar fotos y preguntas de la familia",
               "Griyo no inventa: el libro usa solo lo que tu familiar contó",
-              "Se puede descargar hoy, no hay que esperar a que sea “tarde”",
+              "Las historias se guardan desde el primer día; el libro completo viene con el plan anual",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3 text-lg">
                 <HeartIcon className="mt-1 h-5 w-5 shrink-0 text-gold-400" aria-hidden="true" />

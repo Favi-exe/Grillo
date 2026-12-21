@@ -29,7 +29,7 @@ export async function PUT(req: NextRequest) {
     const notas = typeof body.notas === "string" ? body.notas.trim() : "";
 
     if (!/^[0-9a-f-]{36}$/i.test(abueloId)) {
-      return NextResponse.json({ error: "Falta la persona mayor." }, { status: 400 });
+      return NextResponse.json({ error: "Falta el usuario." }, { status: 400 });
     }
     if (!PLANES.some((p) => p.id === plan)) {
       return NextResponse.json({ error: "Plan no válido." }, { status: 400 });
@@ -50,7 +50,7 @@ export async function PUT(req: NextRequest) {
     const db = getSupabaseClient();
     const { data: abuelo } = await db.from("abuelos").select("id").eq("id", abueloId).maybeSingle();
     if (!abuelo) {
-      return NextResponse.json({ error: "Persona mayor no encontrada." }, { status: 404 });
+      return NextResponse.json({ error: "Usuario no encontrado." }, { status: 404 });
     }
 
     const { data, error } = await db

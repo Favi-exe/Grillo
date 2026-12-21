@@ -55,7 +55,7 @@ export default function VincularDispositivo({
           href="/abuelo"
           className="min-h-[48px] flex items-center bg-ember-600 hover:bg-ember-700 text-white px-5 rounded-2xl font-semibold transition-colors"
         >
-          Abrir como {nombrePersonaMayor || "persona mayor"}
+          Abrir como {nombrePersonaMayor || "el usuario"}
         </Link>
       </div>
     );

@@ -9,8 +9,10 @@ import { CheckIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import { ParejaSaludando } from "@/components/ilustraciones/Escenas";
 import CasillaConsentimiento from "@/components/CasillaConsentimiento";
+import PasoAvatar from "@/components/PasoAvatar";
+import { useAvatarElegido } from "@/hooks/useAvatarElegido";
 
-type Paso = "intro" | "nombre" | "telefono" | "confirmar" | "listo";
+type Paso = "intro" | "nombre" | "telefono" | "confirmar" | "avatar" | "listo";
 
 const NARRACION: Record<Paso, string> = {
   intro:
@@ -18,6 +20,7 @@ const NARRACION: Record<Paso, string> = {
   nombre: "Primero, dime cómo te llamas.",
   telefono: "Ahora necesito el número de tu celular, para guardar tu cuenta de forma segura.",
   confirmar: "Perfecto. Cuando quieras, creamos tu cuenta.",
+  avatar: "Ahora elige con quién quieres conversar. Desliza para conocer cada voz.",
   listo: "Listo. Tu cuenta ya está creada. Ya puedes empezar a hablar conmigo.",
 };
 
@@ -34,6 +37,7 @@ export default function RegistroMayorPage() {
   const [passwordGenerada, setPasswordGenerada] = useState<string | null>(null);
   const [narrando, setNarrando] = useState(false);
 
+  const { elegir: elegirAvatar } = useAvatarElegido(null, "abuelo");
   const { disponible: ttsDisponible, hablar } = useSpeechSynthesis("es-419");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -89,7 +93,7 @@ export default function RegistroMayorPage() {
       // guardada, nunca más va a pedir iniciar sesión en este dispositivo.
       await iniciarSesionConIdentificador(data.telefono, data.password);
       setPasswordGenerada(data.password);
-      setPaso("listo");
+      setPaso("avatar");
     } catch (err) {
       setError(err instanceof Error ? err.message : "No pudimos crear la cuenta");
     } finally {
@@ -235,6 +239,18 @@ export default function RegistroMayorPage() {
               Corregir el número
             </button>
           </div>
+        )}
+
+        {paso === "avatar" && (
+          <PasoAvatar
+            titulo={`${nombre}, elige con quién conversar`}
+            descripcion="Desliza hacia los lados: cada uno te dice una frase para que escuches su voz."
+            onElegir={async (id) => {
+              await elegirAvatar(id);
+              setPaso("listo");
+            }}
+            onOmitir={() => setPaso("listo")}
+          />
         )}
 
         {paso === "listo" && (

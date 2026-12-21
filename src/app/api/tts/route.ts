@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { vozDeAvatar } from "@/lib/voces";
 
 /**
  * TTS server-side (ElevenLabs). Si no hay key, devuelve useBrowserTTS:true
@@ -7,10 +8,9 @@ import { NextRequest, NextResponse } from "next/server";
  * esta ruta empieza a devolver audio real en base64 sin tocar nada más.
  */
 
-const VOZ_CALIDA_ID = process.env.ELEVENLABS_VOICE_ID || "cAzLs1rIO47XcpNAlQ2c"; // "Sandra", acento chileno
 
 export async function POST(req: NextRequest) {
-  const { texto } = await req.json();
+  const { texto, avatar } = await req.json();
 
   if (!texto) {
     return NextResponse.json({ error: "Falta texto" }, { status: 400 });
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const res = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${VOZ_CALIDA_ID}`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${vozDeAvatar(avatar)}`,
       {
         method: "POST",
         headers: {

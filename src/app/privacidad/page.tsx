@@ -11,7 +11,7 @@ export default function PrivacidadPage() {
   return (
     <LegalLayout titulo="Política de privacidad">
       <p>
-        Griyo es una aplicación de compañía por voz para personas mayores, que además guarda sus historias en un
+        Griyo es una aplicación de compañía por voz, que además guarda sus historias en un
         libro para la familia. Griyo es un proyecto de la empresa Soy Plus (&quot;Griyo&quot;, &quot;nosotros&quot;). Esta política
         explica qué datos tratamos, para qué, con quién los compartimos y cómo puedes ejercer tus derechos.
       </p>
@@ -19,7 +19,7 @@ export default function PrivacidadPage() {
       <h2>1. Qué datos usamos</h2>
       <ul>
         <li><strong>De la cuenta:</strong> tu nombre, tu número de teléfono (el de WhatsApp, con el que entras a tu cuenta), tu correo si decides darlo (es opcional) y, si eres familiar, tu relación con la persona mayor.</li>
-        <li><strong>De la persona mayor:</strong> su nombre, su fecha de nacimiento y notas generales si la familia las agrega.</li>
+        <li><strong>Del usuario (quien conversa con Griyo):</strong> su nombre, su fecha de nacimiento y notas generales si la familia las agrega.</li>
         <li><strong>Lo que conversa con Griyo:</strong> los mensajes por voz o texto y las respuestas de Griyo, de los cuales se guardan resúmenes de historias (&quot;memorias&quot;), con su tema y la emoción que Griyo percibe.</li>
         <li><strong>Su ánimo:</strong> lo que la persona marca en &quot;¿cómo te sientes hoy?&quot; y lo que Griyo percibe en las charlas.</li>
         <li><strong>Su rutina:</strong> recordatorios, fotos que se suman al libro, preguntas que deja la familia y la hora de aviso diario elegida.</li>
@@ -36,7 +36,7 @@ export default function PrivacidadPage() {
 
       <h2>2. Para qué los usamos</h2>
       <ul>
-        <li>Conversar con la persona mayor, recordarle sus medicamentos y citas, y guardar sus historias.</li>
+        <li>Conversar con el usuario, recordarle sus medicamentos y citas, y guardar sus historias.</li>
         <li>Avisarle a la familia, por correo o por WhatsApp según los datos que haya dado, cuando el ánimo viene bajo, cuando se pide ayuda o cuando lleva días sin conversar, y enviarte por WhatsApp el link para recuperar tu contraseña si lo pides.</li>
         <li>Armar el libro Legado Vivo y los informes de seguimiento para la familia.</li>
         <li>Mantener la seguridad y el funcionamiento del servicio.</li>
@@ -69,7 +69,7 @@ export default function PrivacidadPage() {
       <p>
         Conforme a la ley chilena de protección de datos personales (Ley 19.628 y su modificación, la Ley 21.719), puedes
         pedir acceso, rectificación, supresión, oposición, bloqueo y portabilidad de tus datos. Desde la vista familiar
-        puedes descargar los datos de la persona mayor y borrarlos tú mismo. También puedes escribirnos a{" "}
+        puedes descargar los datos del usuario y borrarlos tú mismo. También puedes escribirnos a{" "}
         <a href={`mailto:${CONTACTO_PRIVACIDAD}`}>{CONTACTO_PRIVACIDAD}</a>. Si no estás conforme con nuestra
         respuesta, puedes acudir a la autoridad de protección de datos.
       </p>
@@ -80,9 +80,9 @@ export default function PrivacidadPage() {
         las genera una inteligencia artificial y pueden contener errores. En una emergencia llama al 131 (SAMU).
       </p>
 
-      <h2>8. Personas mayores y menores de edad</h2>
+      <h2>8. Usuarios y menores de edad</h2>
       <p>
-        Quien vincula a una persona mayor declara contar con su autorización o ser su representante. Griyo no está
+        Quien contrata Griyo para otra persona (el titular) declara contar con la autorización del usuario o ser su representante. Griyo no está
         dirigido a menores de edad.
       </p>
 

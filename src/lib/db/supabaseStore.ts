@@ -85,6 +85,16 @@ export const supabaseStore = {
     if (error) throw error;
     return (data as Abuelo) ?? undefined;
   },
+  async updateAbuelo(id: string, patch: Partial<Pick<Abuelo, "avatar">>): Promise<Abuelo | undefined> {
+    const { data, error } = await getSupabaseClient()
+      .from("abuelos")
+      .update(patch)
+      .eq("id", id)
+      .select()
+      .maybeSingle();
+    if (error) throw error;
+    return (data as Abuelo) ?? undefined;
+  },
   async createAbuelo(input: Omit<Abuelo, "id" | "created_at">): Promise<Abuelo> {
     const nuevo = { ...input, id: randomUUID(), created_at: new Date().toISOString() };
     const { data, error } = await getSupabaseClient()

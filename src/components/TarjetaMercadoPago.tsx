@@ -58,7 +58,7 @@ const NOMBRES_CAMPO: Record<string, string> = {
   expirationYear: "el vencimiento",
   expirationDate: "el vencimiento",
   securityCode: "el código de seguridad",
-  cardholderName: "el nombre del titular",
+  cardholderName: "el nombre que aparece en la tarjeta",
   identificationType: "el tipo de documento",
   identificationNumber: "el número de documento",
 };
@@ -160,7 +160,7 @@ export default function TarjetaMercadoPago({
       return;
     }
     if (!titular.trim() || !numeroDoc.trim()) {
-      setError("Completa el nombre del titular y el documento.");
+      setError("Completa el nombre que aparece en la tarjeta y el documento.");
       return;
     }
     setProcesando(true);
@@ -235,7 +235,7 @@ export default function TarjetaMercadoPago({
       </div>
       <div>
         <label htmlFor="mp-titular" className={etiqueta}>
-          Nombre del titular
+          Nombre que aparece en la tarjeta
         </label>
         <input
           id="mp-titular"

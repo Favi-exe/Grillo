@@ -9,6 +9,8 @@ import { AnalizadorVoz } from "@/lib/voz/analizadorVoz";
 import { contarPalabras } from "@/lib/voz/metricas";
 import { MicIcon, SendIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
+import AvatarFigura from "@/components/AvatarFigura";
+import { AVATAR_POR_DEFECTO, infoDeAvatar, type AvatarId } from "@/lib/avatares";
 import { ParejaSaludando } from "@/components/ilustraciones/Escenas";
 import TarjetaLineaAyuda from "@/components/TarjetaLineaAyuda";
 
@@ -74,7 +76,13 @@ function ThinkingDots() {
   );
 }
 
-export default function VoiceChat() {
+export default function VoiceChat({
+  avatar = AVATAR_POR_DEFECTO,
+  conAbuelitos = true,
+}: {
+  avatar?: AvatarId;
+  conAbuelitos?: boolean;
+} = {}) {
   const [historia, setHistoria] = useState<ChatMessage[]>([]);
   const [estado, setEstado] = useState<Estado>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -190,7 +198,7 @@ export default function VoiceChat() {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto }),
+        body: JSON.stringify({ texto, avatar }),
       });
       const data = await res.json();
 
@@ -266,8 +274,16 @@ export default function VoiceChat() {
         <div className="relative w-full bg-sand-50/95 backdrop-blur-sm rounded-4xl shadow-inner p-4 mb-6 min-h-[180px] max-h-[50vh] overflow-y-auto flex flex-col gap-3">
           {historia.length === 0 && (
             <div className="flex flex-col items-center text-center py-2">
-              <ParejaSaludando className="w-48 h-auto" />
-              <p className="text-sand-800 text-xl font-semibold mt-1">¡Hola! Soy Griyo.</p>
+              {avatar !== "griyo" ? (
+                <span className={`flex h-28 w-28 items-end justify-center overflow-hidden rounded-full ${infoDeAvatar(avatar).halo}`}>
+                  <AvatarFigura id={avatar} saludando className="h-24 w-24" />
+                </span>
+              ) : (
+                conAbuelitos && <ParejaSaludando className="w-48 h-auto" />
+              )}
+              <p className="text-sand-800 text-xl font-semibold mt-1">
+                {avatar === "griyo" ? "¡Hola! Soy Griyo." : `¡Hola! Soy ${infoDeAvatar(avatar).nombre}, y junto a Griyo estoy aquí.`}
+              </p>
               <p className="text-sand-700 text-lg">Toca el botón y cuéntame cómo va tu día.</p>
             </div>
           )}

@@ -53,7 +53,7 @@ export default function OnboardingPerfil({ onListo }: { onListo: () => void }) {
           />
           <input
             type="text"
-            placeholder="Relación con la persona mayor (ej. hija, nieto)"
+            placeholder="Relación con el usuario (ej. hija, nieto)"
             value={relacion}
             onChange={(e) => setRelacion(e.target.value)}
             className={inputCls}

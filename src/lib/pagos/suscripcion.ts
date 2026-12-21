@@ -1,4 +1,5 @@
 import { getSupabaseClient } from "@/lib/db/supabaseClient";
+import { avisarCobroFallido } from "@/lib/pagos/avisoCobro";
 import type { EstadoSuscripcion, Suscripcion } from "@/lib/types";
 import {
   condicionesNormales,
@@ -270,6 +271,13 @@ export async function sincronizarPreapproval(pre: Preapproval): Promise<void> {
     .update({ estado_mp: estadoMp, cuotas_pagadas: pagadas, proximo_cobro: proximoCobro, updated_at: ahora })
     .eq("id", pre.id);
   if (errFila) throw errFila;
+
+  // Solo al pasar a pausada (no en cada aviso repetido): se le cuenta a la familia.
+  if (pre.status === "paused" && fila.estado_mp !== "paused") {
+    await avisarCobroFallido(ref.abueloId, plan).catch((err) =>
+      console.error("[pagos] fallo avisando del cobro fallido", pre.id, err)
+    );
+  }
 
   const actual = await leerSuscripcion(ref.abueloId);
   const espejo = async (cambios: Partial<Suscripcion>) => {

@@ -100,7 +100,7 @@ export default function ControlDatos({ nombrePersona }: { nombrePersona: string 
           <input
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            aria-label="Nombre de la persona mayor para confirmar"
+            aria-label="Nombre del usuario para confirmar"
             className="min-h-[48px] w-full border-2 border-sand-400 rounded-2xl px-4 text-base bg-white focus:outline-none focus:ring-4 focus:ring-ember-200"
           />
           <div className="flex gap-2 mt-3">

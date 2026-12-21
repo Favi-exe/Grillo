@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     const abueloId = appMetadata.invitacion_abuelo_id as string | undefined;
     if (!abueloId) {
       return NextResponse.json(
-        { error: "Esta invitación no tiene una persona mayor asociada." },
+        { error: "Esta invitación no tiene un usuario asociado." },
         { status: 400 }
       );
     }

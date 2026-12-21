@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
     const { abueloId, usuarioId } = await requireFamiliarConAbuelo(req);
     const abuelo = await getAbuelo(abueloId);
     if (!abuelo) {
-      return NextResponse.json({ error: "Persona mayor no encontrada" }, { status: 404 });
+      return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
     }
     const [memorias, recordatorios, registros, alertas, preguntas, fotos, dispositivos, usuarios] = await Promise.all([
       listMemorias(abueloId),
@@ -113,13 +113,13 @@ export async function DELETE(req: NextRequest) {
     const { abueloId, authUserId } = await requireFamiliarConAbuelo(req);
     const abuelo = await getAbuelo(abueloId);
     if (!abuelo) {
-      return NextResponse.json({ error: "Persona mayor no encontrada" }, { status: 404 });
+      return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
     }
     const body = await req.json().catch(() => ({}));
     const confirmar = typeof body.confirmar === "string" ? body.confirmar.trim().toLowerCase() : "";
     if (confirmar !== abuelo.nombre.trim().toLowerCase()) {
       return NextResponse.json(
-        { error: "Para borrar, escribe exactamente el nombre de la persona mayor." },
+        { error: "Para borrar, escribe exactamente el nombre del usuario." },
         { status: 400 }
       );
     }

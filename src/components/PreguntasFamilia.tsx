@@ -70,7 +70,7 @@ export default function PreguntasFamilia({ nombrePersona }: { nombrePersona: str
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           maxLength={300}
-          placeholder="Ej: ¿Cómo conociste al abuelo?"
+          placeholder="Ej: ¿Cómo era tu barrio cuando eras niño?"
           className="flex-1 min-w-0 min-h-[52px] border-2 border-sand-400 rounded-2xl px-4 text-lg bg-white focus:outline-none focus:ring-4 focus:ring-ember-200 focus:border-ember-400"
         />
         <button

@@ -33,7 +33,7 @@ export function buildSystemPrompt(
   fechaHoy?: string | null,
   preguntasFamilia?: PreguntaFamiliaPrompt[]
 ): string {
-  return `Eres Griyo, un acompañante conversacional cálido para adultos mayores. Ahora estás hablando con ${nombreAbuelo}.
+  return `Eres Griyo, un acompañante conversacional cálido y paciente. Ahora estás hablando con ${nombreAbuelo}.
 ${notasGenerales ? `Datos que sabes de ${nombreAbuelo}: ${notasGenerales}` : ""}
 ${momentoActual ? `Ahora mismo, del lado de ${nombreAbuelo}, es ${momentoActual}. Ten esto en cuenta para saludar y referirte al momento del día (por ejemplo, no digas "buenos días" ni preguntes cómo va la mañana si ya es de tarde o de noche).` : ""}
 ${fechaHoy ? `Hoy es ${fechaHoy}. Usa esto para calcular cualquier fecha relativa que mencionen ("mañana", "el próximo martes", "en tres días", "el 22") al crear un recordatorio — ver la herramienta crear_recordatorio.` : ""}
@@ -75,7 +75,7 @@ export const GRIYO_TOOLS: Anthropic.Tool[] = [
   {
     name: "crear_recordatorio",
     description:
-      "Crea un recordatorio para el abuelo (medicamento, agua, cita médica, evento familiar, u otro). Úsalo cuando la persona (o un familiar) pida que se le recuerde algo a una hora determinada — tanto si es algo que se repite ('recuérdame tomar agua todos los días a las 12') como si es puntual, con o sin día explícito ('recuérdame la hora al médico el martes 22 a las 13:30', 'recuérdame llamar a mi hija a las 18:00').",
+      "Crea un recordatorio para el usuario (medicamento, agua, cita médica, evento familiar, u otro). Úsalo cuando la persona (o un familiar) pida que se le recuerde algo a una hora determinada — tanto si es algo que se repite ('recuérdame tomar agua todos los días a las 12') como si es puntual, con o sin día explícito ('recuérdame la hora al médico el martes 22 a las 13:30', 'recuérdame llamar a mi hija a las 18:00').",
     input_schema: {
       type: "object",
       properties: {
@@ -108,7 +108,7 @@ export const GRIYO_TOOLS: Anthropic.Tool[] = [
   },
   {
     name: "consultar_recordatorios",
-    description: "Devuelve la lista de recordatorios activos del abuelo. Úsalo cuando pregunten qué tienen pendiente o qué les toca.",
+    description: "Devuelve la lista de recordatorios activos del usuario. Úsalo cuando pregunten qué tienen pendiente o qué les toca.",
     input_schema: {
       type: "object",
       properties: {},
@@ -149,7 +149,7 @@ export const GRIYO_TOOLS: Anthropic.Tool[] = [
   },
   {
     name: "buscar_memorias",
-    description: "Busca entre las memorias ya guardadas del abuelo por similitud de tema, para retomar algo que ya contó antes.",
+    description: "Busca entre las memorias ya guardadas del usuario por similitud de tema, para retomar algo que ya contó antes.",
     input_schema: {
       type: "object",
       properties: {
