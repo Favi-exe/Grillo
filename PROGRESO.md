@@ -3,6 +3,46 @@
 Registro de la sesión de construcción autónoma. Todos los timestamps son
 aproximados (hora local de la máquina, 2026-08-06).
 
+## Sesión 24 — Planes trimestral y anual: pago mensual con tarjeta (MercadoPago)
+
+Decisiones de Joaquín (20–21 de dic.): dos planes que se **pagan mes a mes con tarjeta** y
+**terminan solos**: **trimestral 3 × $39.990** y **anual 12 × $19.990**. **El libro Legado Vivo se
+libera al completar los 12 pagos del anual** (incentivo a no cortar). Al terminar el trimestral se
+ofrece "3 meses más" o **pasar al anual descontando lo pagado** (ej.: tras 3 meses, 9 × $13.323).
+Por ahora no se bloquea nada más a quien no paga.
+- Cuenta: la de MercadoPago de **Soy Plus**, pero con una **aplicación aparte "GRIYO"** (credenciales
+  y webhook propios). Con las credenciales de Soy Plus los cobros llegarían al webhook de Soy Plus
+  (Firebase, `paymentWebhook`), que registra todo pago aprobado como "donación".
+- **Sin cuenta de Mercado Pago**: la tarjeta (crédito o débito) se ingresa en `/familia` con los
+  campos seguros de MercadoPago.js (iframes; Griyo solo recibe un token). Se crea una suscripción
+  `preapproval` con `card_token_id`, `frequency: 1` mes y `end_date` pasado el último pago; al
+  llegar al último pago Griyo además la cierra. **No usar CardForm**: su token no traía el CVV y MP
+  rechazaba con "Card token was generated without cvv validation".
+- Código: `src/lib/pagos/` (planes y cálculo del paso al anual, cliente REST, sincronización),
+  `src/app/api/suscripcion/` (GET estado, POST contratar, PATCH cambiar tarjeta, DELETE cancelar),
+  `.../webhook` (siempre vuelve a consultar a MP; ids desconocidos se ignoran con 200),
+  `src/components/TarjetaMercadoPago.tsx` y `PlanGriyo.tsx`.
+- Tabla `suscripciones_mp` (una fila por suscripción, con `cuotas_total`, `cuotas_pagadas` y
+  `abono_meses`). Lo vigente se refleja en `suscripciones` (la que ve /admin; `precio_clp` ahora es
+  el valor mensual). Ya creada en producción (bloque "Pagos con MercadoPago" de `schema.sql`).
+- Cobro rechazado: MP reintenta y puede pausar; Griyo muestra "No pudimos cobrar" y deja cambiar la
+  tarjeta. **No avisa todavía por correo/WhatsApp.**
+- Seguridad: cabeceras en `next.config.js` (CSP que solo deja scripts de Griyo, Mercado Pago y
+  Vercel; `frame-ancestors 'none'`; micrófono y cámara solo para Griyo). Sello "Pago seguro
+  procesado por Mercado Pago" en el formulario.
+- Probado el 21 de dic. en local con el vendedor y comprador de prueba (cuenta simulada
+  `semilla = "prueba-pagos-2026-12"`, "Prueba Pago"): anual aprobado (pago 1 de 12), cancelar,
+  tarjeta rechazada (OTHE), trimestral, paso al anual con descuento (11 × $18.171, se cancela solo el
+  trimestral), webhook, firma del webhook, planes completados (simulados en la base) y libro
+  habilitado. Todas las suscripciones de prueba quedaron canceladas.
+- Variables: `MP_ACCESS_TOKEN`, `NEXT_PUBLIC_MP_PUBLIC_KEY` y `MP_WEBHOOK_SECRET` (ver
+  `.env.example`). En local van las del **vendedor de prueba**; las reales de Soy Plus/GRIYO solo en
+  Vercel. Webhook: `https://www.griyo.cl/api/suscripcion/webhook`, tópicos de "Planes y suscripciones".
+- Pendientes: términos con pagos comprometidos y cobro mensual (abogado) y nombrar a MP en la
+  privacidad; aviso a la familia si falla un cobro; **sin fila en `suscripciones` no hay libro**
+  (16 de 17 cuentas reales: decidir si se marcan `piloto`); la persona mayor registrada sola no
+  tiene dónde pagar; probar la voz con la CSP nueva.
+
 ## Sesión 20 — Señales de lenguaje y de voz (cambios respecto del propio patrón)
 
 Se refuerza la señal "Memoria y conversación" y se suma una nueva, "Voz y ritmo del

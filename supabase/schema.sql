@@ -338,3 +338,37 @@ create table if not exists consentimientos (
 alter table preferencias_charla enable row level security;
 alter table consentimientos enable row level security;
 grant all on preferencias_charla, consentimientos to service_role;
+
+-- ----------------------------------------------------------------------
+-- Pagos con MercadoPago (diciembre 2026). Planes trimestral y anual con cobro
+-- automático (Suscripciones de MercadoPago). Una fila por cada suscripción que
+-- se crea en MercadoPago; cuando una queda autorizada, el servidor actualiza la
+-- fila de `suscripciones` de esa persona (plan y estado), que es la que decide
+-- si el plan incluye el libro Legado Vivo.
+-- Para un proyecto ya desplegado, correr solo este bloque en el SQL editor.
+-- ----------------------------------------------------------------------
+create table if not exists suscripciones_mp (
+  id text primary key, -- id de la suscripción (preapproval) en MercadoPago
+  abuelo_id uuid not null references abuelos(id) on delete cascade,
+  usuario_id uuid references usuarios(id) on delete set null, -- quién la inició
+  plan text not null check (plan in ('trimestral', 'anual')),
+  estado_mp text not null default 'pending', -- pending | authorized | paused | cancelled
+  monto_clp integer not null check (monto_clp >= 0),
+  proximo_cobro timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_suscripciones_mp_abuelo on suscripciones_mp(abuelo_id, created_at desc);
+
+-- Solo el servidor (service_role) la lee y escribe.
+alter table suscripciones_mp enable row level security;
+grant all on suscripciones_mp to service_role;
+
+-- Cobro mes a mes con tarjeta (sin cuenta de Mercado Pago): cada suscripción
+-- tiene un número fijo de pagos (3 el trimestral, 12 el anual) y termina sola.
+-- monto_clp es el valor de cada pago. abono_meses son los meses del trimestral
+-- que se descontaron al pasar al anual (cuentan para liberar el libro).
+alter table suscripciones_mp add column if not exists cuotas_total integer not null default 1 check (cuotas_total > 0);
+alter table suscripciones_mp add column if not exists cuotas_pagadas integer not null default 0 check (cuotas_pagadas >= 0);
+alter table suscripciones_mp add column if not exists abono_meses integer not null default 0 check (abono_meses >= 0);

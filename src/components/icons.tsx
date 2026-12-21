@@ -442,3 +442,13 @@ export function CricketMark(props: IconProps) {
     </Base>
   );
 }
+
+export function LockIcon(props: IconProps) {
+  return (
+    <Base {...props}>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      <path d="M12 15v2" />
+    </Base>
+  );
+}

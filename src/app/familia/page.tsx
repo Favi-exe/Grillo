@@ -14,6 +14,8 @@ import EstadoCarlos from "@/components/EstadoCarlos";
 import VincularDispositivo from "@/components/VincularDispositivo";
 import DispositivosVinculados from "@/components/DispositivosVinculados";
 import LegadoVivoLibro from "@/components/LegadoVivoLibro";
+import PlanGriyo from "@/components/PlanGriyo";
+import OfertaPlanAnual from "@/components/OfertaPlanAnual";
 import FotosLegado from "@/components/FotosLegado";
 import PreguntasFamilia from "@/components/PreguntasFamilia";
 import SeguimientoFamilia from "@/components/SeguimientoFamilia";
@@ -119,6 +121,7 @@ export default function FamiliaPage() {
         <div className="opacity-0 animate-fade-rise stagger-1">
           <AlertasFamiliar />
         </div>
+        <OfertaPlanAnual nombrePersona={abuelo?.nombre ?? ""} />
         <div className="opacity-0 animate-fade-rise stagger-1">
           <SeguimientoFamilia nombrePersona={abuelo?.nombre ?? ""} />
         </div>
@@ -155,6 +158,9 @@ export default function FamiliaPage() {
           <LegadoVivoLibro abueloNombre={abuelo?.nombre ?? ""} />
         </div>
         <RecordatoriosFamiliar />
+        <div className="opacity-0 animate-fade-rise stagger-3">
+          <PlanGriyo nombrePersona={abuelo?.nombre ?? ""} />
+        </div>
         <div className="opacity-0 animate-fade-rise stagger-3">
           <ControlDatos nombrePersona={abuelo?.nombre ?? ""} />
         </div>

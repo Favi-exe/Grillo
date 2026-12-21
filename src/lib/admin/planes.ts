@@ -7,6 +7,8 @@ export const PLANES = [
   { id: "low", nombre: "Low", precioSugerido: 19990 },
   { id: "medio", nombre: "Medio", precioSugerido: 49990 },
   { id: "acompanamiento", nombre: "Acompañamiento", precioSugerido: 59990 },
+  { id: "trimestral", nombre: "Trimestral (3 pagos mensuales)", precioSugerido: 39990 },
+  { id: "anual", nombre: "Anual (12 pagos mensuales, con libro)", precioSugerido: 19990 },
 ] as const;
 
 export const ESTADOS_SUSCRIPCION: { id: EstadoSuscripcion; nombre: string }[] = [
