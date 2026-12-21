@@ -5,10 +5,9 @@ import { AuthError, requireSesionSupabase } from "@/lib/auth/server";
 
 /**
  * Completa el alta de alguien que llegó por un link de invitación (ver
- * /api/invitaciones). El abuelo_id NUNCA lo manda el cliente: se lee de la
- * metadata que Supabase guardó en el usuario invitado al momento de
- * mandar la invitación, así que no hay forma de que alguien se auto-
- * vincule a un abuelo que no le corresponde.
+ * /api/invitaciones). El abuelo_id se lee de app_metadata, que solo escribe
+ * el servidor al invitar. Nunca de user_metadata: ese lo puede editar el
+ * propio usuario, y bastaba eso para vincularse a una familia ajena.
  */
 export async function POST(req: NextRequest) {
   if (!isSupabaseConfigured()) {
@@ -33,7 +32,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Sesión inválida o vencida." }, { status: 401 });
     }
 
-    const abueloId = userData.user.user_metadata?.abuelo_id as string | undefined;
+    const appMetadata = userData.user.app_metadata ?? {};
+    const abueloId = appMetadata.invitacion_abuelo_id as string | undefined;
     if (!abueloId) {
       return NextResponse.json(
         { error: "Esta invitación no tiene una persona mayor asociada." },
@@ -55,6 +55,11 @@ export async function POST(req: NextRequest) {
       relacion_con_abuelo: relacionConAbuelo?.trim() || metadataRelacion || null,
       abuelo_id: abueloId,
       auth_user_id: authUserId,
+    });
+
+    // La invitación se usa una sola vez.
+    await getSupabaseClient().auth.admin.updateUserById(authUserId, {
+      app_metadata: { ...appMetadata, invitacion_abuelo_id: null },
     });
 
     return NextResponse.json({ usuario }, { status: 201 });

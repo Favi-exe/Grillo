@@ -8,10 +8,11 @@ import { AuthError, requireAbueloAccess, requireFamiliarConAbuelo } from "@/lib/
  * Lo puede disparar tanto la persona mayor (desde /abuelo) como un familiar
  * que ya esté vinculado (desde /familia, si en algún momento se suma esa
  * entrada ahí también). Usa la Admin API de Supabase — el mismo mecanismo
- * de invitación por correo que trae Supabase Auth de fábrica — y le
- * adjunta el abuelo_id como metadata del usuario invitado, para que
- * /api/invitaciones/aceptar sepa a qué perfil vincularlo sin que el
- * cliente tenga que mandarlo (no confiar en abuelo_id del cliente).
+ * de invitación por correo que trae Supabase Auth de fábrica.
+ *
+ * El abuelo_id va en app_metadata y no en user_metadata: el propio usuario
+ * puede reescribir su user_metadata (auth.updateUser) y así vincularse a
+ * cualquier persona mayor; app_metadata solo lo escribe la service role.
  */
 export async function POST(req: NextRequest) {
   if (!isSupabaseConfigured()) {
@@ -41,10 +42,10 @@ export async function POST(req: NextRequest) {
     }
 
     const origin = req.nextUrl.origin;
-    const { error } = await getSupabaseClient().auth.admin.inviteUserByEmail(email.trim(), {
+    const db = getSupabaseClient();
+    const { data: invitado, error } = await db.auth.admin.inviteUserByEmail(email.trim(), {
       redirectTo: `${origin}/invitacion`,
       data: {
-        abuelo_id: abueloId,
         abuelo_nombre: abuelo.nombre,
         relacion: relacion?.trim() || null,
       },
@@ -61,6 +62,14 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    if (!invitado?.user) {
+      return NextResponse.json({ error: "No pudimos enviar la invitación. Intenta de nuevo." }, { status: 500 });
+    }
+    const { error: errorVinculo } = await db.auth.admin.updateUserById(invitado.user.id, {
+      app_metadata: { ...invitado.user.app_metadata, invitacion_abuelo_id: abueloId },
+    });
+    if (errorVinculo) throw errorVinculo;
 
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err) {
