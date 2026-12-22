@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useSuscripcionPush } from "@/hooks/useSuscripcionPush";
 import { BellIcon } from "@/components/icons";
 
@@ -15,6 +16,28 @@ import { BellIcon } from "@/components/icons";
  */
 export default function ActivarNotificaciones() {
   const { estado, activar } = useSuscripcionPush();
+  // En iPhone y iPad los avisos solo existen si Griyo está en la pantalla de inicio.
+  const [faltaInstalar, setFaltaInstalar] = useState(false);
+  useEffect(() => {
+    const esApple = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    setFaltaInstalar(esApple && !window.matchMedia("(display-mode: standalone)").matches);
+  }, []);
+
+  if (estado === "no_soportado" && faltaInstalar) {
+    return (
+      <div className="w-full max-w-2xl mx-auto mt-4 bg-white rounded-2xl px-4 py-3.5 flex items-center gap-3 shadow-warm-sm">
+        <span className="w-11 h-11 shrink-0 rounded-2xl bg-gold-400/25 text-gold-600 flex items-center justify-center">
+          <BellIcon className="w-5 h-5" />
+        </span>
+        <div className="flex-1">
+          <p className="font-semibold text-sand-900">Para recibir avisos en este iPhone</p>
+          <p className="text-sand-700 text-sm">
+            En Safari toca Compartir, luego “Agregar a inicio”, y abre Griyo desde ese ícono.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (estado === "verificando" || estado === "no_soportado" || estado === "activo") {
     return null;

@@ -1,8 +1,9 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { fetchAbuelo } from "@/lib/auth/fetchConAuth";
 import type { Recordatorio } from "@/lib/types";
+import { esLaHora, tocaHoy } from "@/lib/recordatorios";
 import { TipoRecordatorioIcon, TIPO_INFO } from "@/components/TipoRecordatorioIcon";
 import { BellIcon, CheckIcon } from "@/components/icons";
 import AvatarFigura from "@/components/AvatarFigura";
@@ -40,6 +41,8 @@ export default function RecordatoriosPanel({
 } = {}) {
   const [recordatorios, setRecordatorios] = useState<Recordatorio[]>([]);
   const [aviso, setAviso] = useState<Recordatorio | null>(null);
+  // Los ya confirmados con "Listo" hoy, para que el aviso no vuelva a aparecer.
+  const vistos = useRef(new Set<string>());
 
   async function cargar() {
     try {
@@ -51,9 +54,7 @@ export default function RecordatoriosPanel({
       // (ej. "el martes 22") no se muestra acá para no ensuciar la lista
       // del día — aparece solo cuando llegue esa fecha.
       setRecordatorios(
-        (data.recordatorios ?? []).filter(
-          (r: Recordatorio) => r.activo && (!r.fecha || r.fecha === hoy)
-        )
+        (data.recordatorios ?? []).filter((r: Recordatorio) => r.activo && tocaHoy(r, hoy))
       );
     } catch (err) {
       console.error("[RecordatoriosPanel]", err);
@@ -70,7 +71,7 @@ export default function RecordatoriosPanel({
   useEffect(() => {
     const check = () => {
       const ahora = horaActual();
-      const match = recordatorios.find((r) => r.hora === ahora);
+      const match = recordatorios.find((r) => esLaHora(r.hora, ahora) && !vistos.current.has(`${r.id} ${fechaHoy()}`));
       if (match) setAviso(match);
     };
     const interval = setInterval(check, 20000);
@@ -90,7 +91,10 @@ export default function RecordatoriosPanel({
             <p className="text-sand-800">{aviso.descripcion}</p>
           </div>
           <button
-            onClick={() => setAviso(null)}
+            onClick={() => {
+              vistos.current.add(`${aviso.id} ${fechaHoy()}`);
+              setAviso(null);
+            }}
             className="min-h-[48px] bg-gold-500 hover:bg-gold-600 text-white px-5 rounded-full font-semibold flex items-center gap-2 transition-colors"
           >
             <CheckIcon className="w-5 h-5" />

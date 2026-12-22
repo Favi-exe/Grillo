@@ -11,7 +11,7 @@ export const WEBINAR = {
   titulo: "Cómo acompañar a tu mamá o papá mayor cuando no puedes estar a su lado",
 
   /** Fecha y hora de inicio con zona horaria de Chile, p. ej. "2027-01-21T19:00:00-03:00". null = por confirmar. */
-  fechaISO: "2026-12-20T19:00:00-03:00" as string | null,
+  fechaISO: "2026-12-22T19:00:00-03:00" as string | null,
   duracionMin: 45,
 
   /** Enlace para entrar (Zoom, Meet, YouTube en vivo…). Va en el correo de confirmación y se muestra al inscribirse. null = se envía después con scripts/enviar-enlace-webinar.mjs. */

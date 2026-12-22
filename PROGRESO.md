@@ -6,6 +6,9 @@ aproximados (hora local de la máquina, 2026-08-06).
 ## Sesión 25 — Avatar y voz elegibles, configuración, titular y usuario, documento de venta
 
 - **Avatar y voz** (21 de dic.): 10 caras con su voz de ElevenLabs (Griyo, Rosa, Hernán, Carmen, Jorge, Mateo, Elena, Sol, Cata, Tomás).
+- **Revisión antes del webinar** (22 de dic.): el cron corre cada minuto (probado). Corregido: el recordatorio semanal sonaba a diario, margen de 5 min si el cron
+  se atrasa, el aviso en pantalla reaparecía tras "Listo", `manifest` e íconos para agregar a inicio (necesario en iPhone) y voz del navegador si se acaban los
+  caracteres de ElevenLabs. El webinar es el 22 de dic. a las 19:00. Pendiente: MX de `griyo.cl`, avisos a la familia en cuentas sin correo.
 - **Voz que cambiaba** (21 de dic.): ElevenLabs limita las peticiones simultáneas de la cuenta (429 `concurrent_limit_exceeded`) y `/api/tts` caía a la voz del navegador.
   Ahora reintenta, guarda en memoria los textos cortos y, con la clave cargada, nunca habla con la voz del navegador (si falla, queda en silencio). En
   `/registro-mayor` el audio bloqueado por el navegador se reproduce con el primer toque y el aviso final usa la voz del avatar elegido.

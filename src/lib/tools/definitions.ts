@@ -95,7 +95,7 @@ export const GRIYO_TOOLS: Anthropic.Tool[] = [
         fecha: {
           type: "string",
           description:
-            "Fecha calendario en formato YYYY-MM-DD, SOLO para frecuencia 'una_vez'. Calcúlala a partir de la fecha de hoy que aparece en tu instrucción de sistema: si dicen un día puntual ('el martes 22', 'el 5 de octubre'), usa esa fecha; si dicen algo relativo ('mañana', 'el próximo lunes', 'en tres días'), calcúlala desde hoy; si es 'una_vez' y NO mencionan ningún día, usa la fecha de HOY (asumí que es para hoy). Para frecuencia 'diario' o 'semanal' no incluyas este campo — son recordatorios sin fecha de fin.",
+            "Fecha calendario en formato YYYY-MM-DD, Para 'una_vez' y 'semanal'. Calcúlala a partir de la fecha de hoy que aparece en tu instrucción de sistema: si dicen un día puntual ('el martes 22', 'el 5 de octubre'), usa esa fecha; si dicen algo relativo ('mañana', 'el próximo lunes', 'en tres días'), calcúlala desde hoy; si es 'una_vez' y NO mencionan ningún día, usa la fecha de HOY (asumí que es para hoy). Para 'semanal' pon la fecha de la PRIMERA vez (el próximo día de la semana que mencionen, o hoy): se repetirá ese mismo día cada semana. Para 'diario' no incluyas este campo.",
         },
         frecuencia: {
           type: "string",

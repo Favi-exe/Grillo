@@ -10,7 +10,8 @@ import { vozDeAvatar } from "@/lib/voces";
  * Con la key cargada nunca se cae a la voz del navegador: si ElevenLabs falla
  * (p. ej. 429 por límite de peticiones simultáneas de la cuenta) se reintenta
  * y, si sigue fallando, se responde sin audio. Mezclar dos voces en una misma
- * conversación confunde más que un silencio puntual.
+ * conversación confunde más que un silencio puntual. La excepción es quedarse
+ * sin caracteres del plan, que no se arregla reintentando.
  */
 
 const MAX_CACHE = 60;
@@ -60,7 +61,16 @@ export async function POST(req: NextRequest) {
       }),
     });
 
-    if (!res.ok) throw new Error(`ElevenLabs respondió ${res.status}`);
+    if (!res.ok) {
+      const detalle = await res.text();
+      // Sin caracteres en el plan la falla no es pasajera: ahí es mejor la voz
+      // del navegador que dejar a Griyo mudo.
+      if (detalle.includes("quota_exceeded")) {
+        console.error("[api/tts] se acabaron los caracteres de ElevenLabs");
+        return NextResponse.json({ useBrowserTTS: true, texto, fuente: "mock" });
+      }
+      throw new Error(`ElevenLabs respondió ${res.status}`);
+    }
 
     const arrayBuffer = await res.arrayBuffer();
     const base64 = Buffer.from(arrayBuffer).toString("base64");

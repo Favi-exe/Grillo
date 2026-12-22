@@ -92,7 +92,7 @@ export default function RecordatoriosFamiliar() {
           tipo,
           descripcion,
           hora,
-          fecha: frecuencia === "una_vez" ? fecha || fechaHoyLocal() : null,
+          fecha: frecuencia === "diario" ? null : fecha || fechaHoyLocal(),
           frecuencia,
         }),
       });
@@ -159,12 +159,16 @@ export default function RecordatoriosFamiliar() {
           <option value="diario">Diario</option>
           <option value="semanal">Semanal</option>
         </select>
-        {frecuencia === "una_vez" && (
+        {frecuencia !== "diario" && (
           <input
             type="date"
             value={fecha}
             onChange={(e) => setFecha(e.target.value)}
-            title="Día (opcional — si no se elige, se asume hoy)"
+            title={
+              frecuencia === "semanal"
+                ? "Primer día: se repite cada semana ese mismo día (si no se elige, desde hoy)"
+                : "Día (opcional — si no se elige, se asume hoy)"
+            }
             className={inputCls}
           />
         )}

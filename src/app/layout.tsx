@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.griyo.cl"),
   title: "Griyo — tu compañía de cada día",
   description: "Asistente de IA de compañía por voz y Legado Vivo",
+  appleWebApp: { capable: true, title: "Griyo" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -6,6 +6,7 @@ import {
   eliminarPushSubscriptionPorEndpoint,
 } from "@/lib/db";
 import { enviarNotificacionATodas, isPushConfigured } from "@/lib/push/webPush";
+import { esLaHora, tocaHoy } from "@/lib/recordatorios";
 import { ejecutarAvisosDiarios, type ResultadoAvisos } from "@/lib/avisoDiario";
 import type { TipoRecordatorio } from "@/lib/types";
 
@@ -52,8 +53,8 @@ function esMismoDiaChile(iso: string, fecha: string): boolean {
 }
 
 /**
- * Dispara las notificaciones push de los recordatorios cuya hora es AHORA
- * (comparando minuto a minuto). Pensado para que lo llame un cron externo
+ * Dispara las notificaciones push de los recordatorios cuya hora es ahora (o hace
+ * pocos minutos). Pensado para que lo llame un cron externo
  * cada 1-5 minutos — Vercel Hobby no permite crons más frecuentes que 1 vez
  * al día, así que esto NO se programa con vercel.json (ver PROGRESO.md para
  * las opciones: cron-job.org gratis, GitHub Actions, o pasar a Vercel Pro).
@@ -80,13 +81,9 @@ export async function GET(req: NextRequest) {
   const { hora, fecha } = horaYFechaActualChile();
   const todos = await listTodosRecordatoriosActivos();
   const pendientes = todos.filter((r) => {
-    if (r.hora !== hora) return false;
-    // Recordatorio con día calendario fijo (típicamente "una_vez", ej. "el
-    // martes 22 a las 13:30"): solo dispara si HOY es ese día. Si ya pasó
-    // la fecha y nunca se avisó (el dispositivo estuvo apagado, sin
-    // conexión, etc.), se deja como quedó — no se reintenta un día
-    // distinto al pedido, para no avisar tarde y confundir.
-    if (r.fecha && r.fecha !== fecha) return false;
+    // Unos minutos de margen: si el cron falla o se atrasa, el aviso sale igual.
+    // Un día puntual que ya pasó no se reintenta, para no avisar tarde y confundir.
+    if (!esLaHora(r.hora, hora) || !tocaHoy(r, fecha)) return false;
     // Ya se avisó hoy (evita reenviar en cada tick del cron dentro del
     // mismo minuto, y en el resto del día para "diario"/"semanal").
     if (r.ultima_notificacion && esMismoDiaChile(r.ultima_notificacion, fecha)) return false;
