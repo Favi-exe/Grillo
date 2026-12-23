@@ -6,14 +6,14 @@ import { resolverIdentificador } from "@/lib/auth/telefono";
 export { isSupabaseAuthConfigured };
 
 /**
- * Crea la cuenta con número de WhatsApp/teléfono (el correo es opcional) y
- * deja la sesión iniciada en este navegador. El alta se hace del lado del
- * servidor, ya confirmada: no hay un correo de confirmación que esperar.
+ * Crea la cuenta con correo o con número de WhatsApp/teléfono y deja la sesión
+ * iniciada en este navegador. El alta se hace del lado del servidor, ya
+ * confirmada: no hay un correo de confirmación que esperar.
  */
-export async function registrarConTelefono(params: {
-  telefono: string;
-  password: string;
+export async function registrarCuenta(params: {
+  telefono?: string;
   email?: string;
+  password: string;
 }) {
   const res = await fetch("/api/registro", {
     method: "POST",
@@ -22,14 +22,14 @@ export async function registrarConTelefono(params: {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error ?? "No pudimos crear la cuenta.");
-  return iniciarSesionConIdentificador(data.telefono, params.password);
+  return iniciarSesionConIdentificador(data.identificador, params.password);
 }
 
 /**
- * Inicia sesión con lo que la persona escriba en "WhatsApp o correo". Sirve
+ * Inicia sesión con lo que la persona escriba en "Correo o número de WhatsApp". Sirve
  * igual para un familiar y para la persona mayor que se registró sola (ver
  * /registro-mayor) — establece la sesión persistente en este navegador. Las
- * cuentas antiguas, creadas con correo, siguen entrando con su correo.
+ * cuentas creadas con correo entran con su correo.
  */
 export async function iniciarSesionConIdentificador(identificador: string, password: string) {
   const resuelto = resolverIdentificador(identificador);
@@ -55,7 +55,7 @@ export async function cerrarSesionFamiliar() {
 
 /**
  * Recuperación de contraseña. Con un número, el servidor manda el link por
- * WhatsApp (ver /api/recuperar); con un correo (cuentas antiguas), Supabase
+ * WhatsApp (ver /api/recuperar); con un correo, Supabase
  * manda el mail. Sirve tanto para un familiar como para una persona mayor
  * que perdió el acceso a su dispositivo (perdió la sesión persistente) —
  * ver /recuperar-cuenta. Devuelve por qué canal salió el link.

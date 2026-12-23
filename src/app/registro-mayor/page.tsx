@@ -9,16 +9,17 @@ import { CheckIcon } from "@/components/icons";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 import GrupoAvatares from "@/components/GrupoAvatares";
 import CasillaConsentimiento from "@/components/CasillaConsentimiento";
+import SelectorMedio, { type Medio } from "@/components/SelectorMedio";
 import PasoAvatar from "@/components/PasoAvatar";
 import { useAvatarElegido } from "@/hooks/useAvatarElegido";
 
-type Paso = "intro" | "nombre" | "telefono" | "confirmar" | "avatar" | "listo";
+type Paso = "intro" | "nombre" | "contacto" | "confirmar" | "avatar" | "listo";
 
 const NARRACION: Record<Paso, string> = {
   intro:
     "Hola. Soy Griyo. Vamos a crear tu cuenta juntos. Son solo unos pasos sencillos, yo te voy guiando en cada uno.",
   nombre: "Primero, dime cómo te llamas.",
-  telefono: "Ahora necesito el número de tu celular, para guardar tu cuenta de forma segura.",
+  contacto: "Ahora necesito tu correo o el número de tu celular, para guardar tu cuenta.",
   confirmar: "Perfecto. Cuando quieras, creamos tu cuenta.",
   avatar: "Ahora elige con quién quieres conversar. Desliza para conocer cada voz.",
   listo: "Listo. Tu cuenta ya está creada. Ya puedes empezar a hablar conmigo.",
@@ -28,9 +29,10 @@ export default function RegistroMayorPage() {
   const router = useRouter();
   const [paso, setPaso] = useState<Paso>("intro");
   const [nombre, setNombre] = useState("");
+  const [medio, setMedio] = useState<Medio>("correo");
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
-  const [errorTelefono, setErrorTelefono] = useState<string | null>(null);
+  const [errorContacto, setErrorContacto] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
   const [acepto, setAcepto] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -95,14 +97,16 @@ export default function RegistroMayorPage() {
       const res = await fetch("/api/registro-mayor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, telefono, email: email.trim() || undefined }),
+        body: JSON.stringify(
+          medio === "correo" ? { nombre, email: email.trim() } : { nombre, telefono }
+        ),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "No pudimos crear la cuenta");
 
       // Establece la sesión en ESTE navegador — de acá en más queda
       // guardada, nunca más va a pedir iniciar sesión en este dispositivo.
-      await iniciarSesionConIdentificador(data.telefono, data.password);
+      await iniciarSesionConIdentificador(data.identificador, data.password);
       setPasswordGenerada(data.password);
       setPaso("avatar");
     } catch (err) {
@@ -148,7 +152,7 @@ export default function RegistroMayorPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (nombre.trim()) setPaso("telefono");
+              if (nombre.trim()) setPaso("contacto");
             }}
             className="flex flex-col gap-5"
           >
@@ -169,55 +173,62 @@ export default function RegistroMayorPage() {
           </form>
         )}
 
-        {paso === "telefono" && (
+        {paso === "contacto" && (
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (!normalizarTelefono(telefono)) {
-                setErrorTelefono("Revisa el número: tiene que ser un celular, por ejemplo +56 9 1234 5678.");
+              if (medio === "whatsapp" && !normalizarTelefono(telefono)) {
+                setErrorContacto("Revisa el número: tiene que ser un celular, por ejemplo +56 9 1234 5678.");
                 return;
               }
-              if (email.trim() && !esEmailValido(email)) {
-                setErrorTelefono("Ese correo no parece válido. Puedes dejarlo en blanco.");
+              if (medio === "correo" && !esEmailValido(email)) {
+                setErrorContacto("Ese correo no parece válido.");
                 return;
               }
-              setErrorTelefono(null);
+              setErrorContacto(null);
               setPaso("confirmar");
             }}
             className="flex flex-col gap-5"
           >
             <h1 className="font-heading text-2xl font-semibold text-sand-900 text-center">
-              Ahora el número de tu celular
+              {medio === "correo" ? "Ahora tu correo" : "Ahora el número de tu celular"}
             </h1>
             <p className="text-lg text-sand-700 text-center">
-              Es para guardar tu cuenta de forma segura. Si no estás seguro/a, pídele una mano a
-              un familiar.
+              Es para guardar tu cuenta. Si no estás seguro/a, pídele una mano a un familiar.
             </p>
-            <input
-              autoFocus
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              value={telefono}
-              onChange={(e) => setTelefono(e.target.value)}
-              placeholder="+56 9 1234 5678"
-              className={inputCls}
+            <SelectorMedio
+              medio={medio}
+              onChange={(m) => {
+                setMedio(m);
+                setErrorContacto(null);
+              }}
             />
-            <label className="flex flex-col gap-2">
-              <span className="text-lg text-sand-700 text-center">
-                Si tienes correo, puedes agregarlo (es opcional)
-              </span>
+            {medio === "correo" ? (
               <input
+                autoFocus
                 type="email"
                 autoComplete="email"
+                aria-label="Tu correo"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@correo.com"
                 className={inputCls}
               />
-            </label>
-            {errorTelefono && <p className="text-clay-600 text-lg text-center">{errorTelefono}</p>}
-            <button type="submit" disabled={!telefono.trim()} className={botonCls}>
+            ) : (
+              <input
+                autoFocus
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                aria-label="Tu número de celular"
+                value={telefono}
+                onChange={(e) => setTelefono(e.target.value)}
+                placeholder="+56 9 1234 5678"
+                className={inputCls}
+              />
+            )}
+            {errorContacto && <p className="text-clay-600 text-lg text-center">{errorContacto}</p>}
+            <button type="submit" disabled={!(medio === "correo" ? email : telefono).trim()} className={botonCls}>
               Continuar
             </button>
           </form>
@@ -229,9 +240,11 @@ export default function RegistroMayorPage() {
               Perfecto, {nombre}
             </h1>
             <p className="text-xl text-sand-800 leading-relaxed">
-              Voy a crear tu cuenta con el número{" "}
-              <span className="font-semibold whitespace-nowrap">
-                {formatearTelefono(normalizarTelefono(telefono) ?? telefono)}
+              Voy a crear tu cuenta con {medio === "correo" ? "el correo" : "el número"}{" "}
+              <span className="font-semibold break-all">
+                {medio === "correo"
+                  ? email.trim()
+                  : formatearTelefono(normalizarTelefono(telefono) ?? telefono)}
               </span>
               .
             </p>
@@ -243,11 +256,11 @@ export default function RegistroMayorPage() {
               {cargando ? "Creando tu cuenta..." : "Crear mi cuenta"}
             </button>
             <button
-              onClick={() => setPaso("telefono")}
+              onClick={() => setPaso("contacto")}
               disabled={cargando}
               className="text-sand-600 underline text-lg"
             >
-              Corregir el número
+              Corregir {medio === "correo" ? "el correo" : "el número"}
             </button>
           </div>
         )}

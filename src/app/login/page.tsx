@@ -92,7 +92,7 @@ export default function LoginPage() {
                 inputMode="email"
                 autoComplete="username"
                 required
-                placeholder="WhatsApp o correo"
+                placeholder="Correo o WhatsApp"
                 value={identificador}
                 onChange={(e) => setIdentificador(e.target.value)}
                 className={inputCls}
@@ -171,7 +171,7 @@ export default function LoginPage() {
                       inputMode="email"
                       autoComplete="username"
                       required
-                      placeholder="WhatsApp o correo"
+                      placeholder="Correo o WhatsApp"
                       value={identificador}
                       onChange={(e) => setIdentificador(e.target.value)}
                       className={inputCls}

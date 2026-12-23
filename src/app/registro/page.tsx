@@ -3,14 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { registrarConTelefono, isSupabaseAuthConfigured } from "@/lib/auth/familiarSession";
+import { registrarCuenta, isSupabaseAuthConfigured } from "@/lib/auth/familiarSession";
 import { esEmailValido, normalizarTelefono } from "@/lib/auth/telefono";
 import { PasswordInput } from "@/components/PasswordInput";
 import CasillaConsentimiento from "@/components/CasillaConsentimiento";
+import SelectorMedio, { type Medio } from "@/components/SelectorMedio";
 import GriyoMascota from "@/components/ilustraciones/GriyoMascota";
 
 export default function RegistroPage() {
   const router = useRouter();
+  const [medio, setMedio] = useState<Medio>("correo");
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,12 +28,12 @@ export default function RegistroPage() {
       setError("Para crear la cuenta hace falta aceptar los términos y la política de privacidad.");
       return;
     }
-    if (!normalizarTelefono(telefono)) {
+    if (medio === "whatsapp" && !normalizarTelefono(telefono)) {
       setError("Escribe un número de WhatsApp válido, por ejemplo +56 9 1234 5678.");
       return;
     }
-    if (email.trim() && !esEmailValido(email)) {
-      setError("Ese correo no parece válido. Puedes dejarlo en blanco, es opcional.");
+    if (medio === "correo" && !esEmailValido(email)) {
+      setError("Ese correo no parece válido.");
       return;
     }
     if (password.length < 6) {
@@ -44,11 +46,9 @@ export default function RegistroPage() {
     }
     setCargando(true);
     try {
-      await registrarConTelefono({
-        telefono,
-        password,
-        email: email.trim() || undefined,
-      });
+      await registrarCuenta(
+        medio === "correo" ? { email: email.trim(), password } : { telefono, password }
+      );
       router.push("/familia");
     } catch (err) {
       setError(err instanceof Error ? err.message : "No pudimos crear la cuenta.");
@@ -73,22 +73,35 @@ export default function RegistroPage() {
             <h1 className="font-heading text-2xl font-semibold text-sand-900 mb-1">
               Crea tu cuenta
             </h1>
-            <label className="flex flex-col gap-1">
-              <span className="text-sand-800 font-semibold">Tu número de WhatsApp</span>
-              <input
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                required
-                placeholder="+56 9 1234 5678"
-                value={telefono}
-                onChange={(e) => setTelefono(e.target.value)}
-                className={inputCls}
-              />
-              <span className="text-sm text-sand-600">
-                Con él entras a tu cuenta, y por ahí te avisamos si algo importante pasa.
-              </span>
-            </label>
+            <SelectorMedio medio={medio} onChange={setMedio} />
+            {medio === "correo" ? (
+              <label className="flex flex-col gap-1">
+                <span className="text-sand-800 font-semibold">Tu correo electrónico</span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder="tu@correo.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={inputCls}
+                />
+              </label>
+            ) : (
+              <label className="flex flex-col gap-1">
+                <span className="text-sand-800 font-semibold">Tu número de WhatsApp</span>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  placeholder="+56 9 1234 5678"
+                  value={telefono}
+                  onChange={(e) => setTelefono(e.target.value)}
+                  className={inputCls}
+                />
+              </label>
+            )}
             <PasswordInput
               required
               placeholder="Contraseña (mínimo 6 caracteres)"
@@ -101,19 +114,6 @@ export default function RegistroPage() {
               value={confirmar}
               onChange={setConfirmar}
             />
-            <label className="flex flex-col gap-1">
-              <span className="text-sand-800 font-semibold">
-                Correo electrónico <span className="font-normal text-sand-600">(opcional)</span>
-              </span>
-              <input
-                type="email"
-                autoComplete="email"
-                placeholder="tu@correo.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={inputCls}
-              />
-            </label>
             <CasillaConsentimiento checked={acepto} onChange={setAcepto} />
             {error && <p className="text-clay-600">{error}</p>}
             <button

@@ -61,15 +61,15 @@ export default function RecuperarCuentaPage() {
               Recuperar el acceso
             </h1>
             <p className="text-sand-700 mb-2">
-              Escribe el número de WhatsApp con el que creaste la cuenta y te mandamos un link para
-              volver a entrar. Si te registraste con correo, escribe tu correo.
+              Escribe el correo o el número de WhatsApp con el que creaste la cuenta y te mandamos un
+              link para volver a entrar.
             </p>
             <input
               type="text"
               inputMode="email"
               autoComplete="username"
               required
-              placeholder="WhatsApp o correo"
+              placeholder="Correo o WhatsApp"
               value={identificador}
               onChange={(e) => setIdentificador(e.target.value)}
               className={inputCls}

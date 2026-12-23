@@ -165,6 +165,10 @@ function emailsAdmin(): string[] {
     .filter(Boolean);
 }
 
+export function esCorreoAdmin(email: string): boolean {
+  return emailsAdmin().includes(email.trim().toLowerCase());
+}
+
 /**
  * Acceso al panel /admin. Exige una sesión real de Supabase cuyo email esté
  * confirmado y figure en ADMIN_EMAILS. Sin esa variable el panel queda
@@ -192,7 +196,8 @@ export async function requireAdmin(
   if (error || !data.user) throw new AuthError("Sesión inválida o vencida.");
 
   const email = data.user.email?.toLowerCase();
-  if (!email || !data.user.email_confirmed_at || !permitidos.includes(email)) {
+  const sinVerificar = data.user.app_metadata?.correo_sin_verificar === true;
+  if (!email || !data.user.email_confirmed_at || sinVerificar || !permitidos.includes(email)) {
     throw new AuthError("No tienes acceso a este panel.", 403);
   }
   return { authUserId: data.user.id, email };

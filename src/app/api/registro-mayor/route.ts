@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/db/supabaseClient";
 import { createUsuario, createAbuelo, updateUsuario } from "@/lib/db";
-import { esEmailValido, normalizarTelefono } from "@/lib/auth/telefono";
-import { crearCuentaAuthConTelefono, CuentaYaExisteError } from "@/lib/auth/crearCuenta";
+import { esEmailSintetico, esEmailValido, normalizarTelefono } from "@/lib/auth/telefono";
+import { crearCuentaAuth, CuentaYaExisteError } from "@/lib/auth/crearCuenta";
 
 /**
  * Alta directa de la persona mayor, sin depender de que un familiar la
  * arme primero. Pensado para alguien que va a usar a Griyo como
  * herramienta de compañía/memoria por su cuenta (ej. dificultades de
- * memoria) — por eso se identifica con su número de celular (el correo es
- * opcional) y la cuenta se crea ya confirmada, sin esperar ningún mail,
+ * memoria) — por eso se identifica con su correo o su número de celular
+ * (basta uno) y la cuenta se crea ya confirmada, sin esperar ningún mail,
  * que es fricción que este público no necesita. La contraseña la genera
  * Griyo, simple y ya resuelta — la persona no tiene que inventarla ni
  * recordarla, porque el dispositivo va a quedar con la sesión guardada.
@@ -48,31 +48,30 @@ export async function POST(req: NextRequest) {
     if (!nombre?.trim()) {
       return NextResponse.json({ error: "Falta el nombre" }, { status: 400 });
     }
-    const telefonoNormalizado = normalizarTelefono(telefono ?? "");
-    if (!telefonoNormalizado) {
+    const telefonoNormalizado = telefono?.trim() ? normalizarTelefono(telefono) : null;
+    if (telefono?.trim() && !telefonoNormalizado) {
       return NextResponse.json(
         { error: "Escribe un número de celular válido, por ejemplo +56 9 1234 5678." },
         { status: 400 }
       );
     }
-    const emailContacto = email?.trim() || null;
-    if (emailContacto && !esEmailValido(emailContacto)) {
+    const correo = email?.trim().toLowerCase() || null;
+    if (correo && (!esEmailValido(correo) || esEmailSintetico(correo))) {
       return NextResponse.json({ error: "Ese correo no parece válido." }, { status: 400 });
+    }
+    if (!telefonoNormalizado && !correo) {
+      return NextResponse.json({ error: "Falta tu correo o tu número de celular." }, { status: 400 });
     }
 
     const password = generarPasswordSimple();
 
     let userId: string;
     try {
-      ({ userId } = await crearCuentaAuthConTelefono({
-        telefono: telefonoNormalizado,
-        password,
-        emailContacto,
-      }));
+      ({ userId } = await crearCuentaAuth({ telefono: telefonoNormalizado, email: correo, password }));
     } catch (errorAuth) {
       if (errorAuth instanceof CuentaYaExisteError) {
         return NextResponse.json(
-          { error: "Ya existe una cuenta con ese número." },
+          { error: "Ya existe una cuenta con esos datos." },
           { status: 400 }
         );
       }
@@ -100,14 +99,17 @@ export async function POST(req: NextRequest) {
 
       await updateUsuario(usuario.id, { abuelo_id: abuelo.id });
 
-      return NextResponse.json({ telefono: telefonoNormalizado, password, abuelo }, { status: 201 });
+      return NextResponse.json(
+        { identificador: telefonoNormalizado ?? correo, password, abuelo },
+        { status: 201 }
+      );
     } catch (errorPerfil) {
       // Si el perfil (usuarios/abuelos) no se termina de crear, no dejamos
-      // un usuario de Auth huérfano: sin esto, el número queda con login
+      // un usuario de Auth huérfano: sin esto, la cuenta queda con login
       // válido pero sin perfil (justo el fallo que reportó Cecilia), y
       // Supabase ya no deja recrearlo porque "ya existe" — quedaría
       // atrapado sin poder reintentar. Revertimos el usuario de Auth para
-      // que la persona pueda volver a intentarlo con el mismo número.
+      // que la persona pueda volver a intentarlo con los mismos datos.
       console.error(
         "[api/registro-mayor] fallo creando el perfil, revirtiendo el usuario de auth:",
         errorPerfil
