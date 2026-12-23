@@ -60,37 +60,18 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
     setEscuchando(false);
   }, []);
 
-  const arrancarSesion = useCallback(() => {
-    const rec = recognitionRef.current;
-    if (!rec || !activoRef.current) return;
-    sesionFinalRef.current = "";
-    sesionProvisionalRef.current = "";
-    try {
-      rec.start();
-      enSesionRef.current = true;
-    } catch {
-      // start() falla si la sesión anterior aún no termina de cerrarse.
-      setTimeout(() => {
-        if (!activoRef.current || enSesionRef.current) return;
-        try {
-          rec.start();
-          enSesionRef.current = true;
-        } catch (err) {
-          console.warn("[useSpeechRecognition] no pudo reiniciar:", err);
-          terminar();
-        }
-      }, 250);
-    }
-  }, [terminar]);
+  const arrancarSesionRef = useRef<() => void>(() => {});
 
-  useEffect(() => {
+  // Un reconocedor nuevo en cada sesión, creado al momento de usarlo: en un
+  // Android real, reutilizar el creado al cargar la página no entregaba texto,
+  // y uno recién creado sí.
+  const arrancarSesion = useCallback(() => {
+    if (!activoRef.current) return;
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      setDisponible(false);
-      return;
-    }
-    setDisponible(true);
+    if (!SpeechRecognition) return;
+    sesionFinalRef.current = "";
+    sesionProvisionalRef.current = "";
 
     const recognition = new SpeechRecognition();
     recognition.lang = lang;
@@ -99,7 +80,6 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     recognition.continuous = !esMovil;
     recognition.interimResults = true;
-
     recognition.onresult = (event: any) => {
       let final = "";
       let provisional = "";
@@ -132,15 +112,31 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
       );
       sesionFinalRef.current = "";
       sesionProvisionalRef.current = "";
-      if (activoRef.current) arrancarSesion();
+      // Fuera del onend, para que el navegador alcance a soltar la sesión anterior.
+      if (activoRef.current) setTimeout(arrancarSesionRef.current, 0);
       else terminar();
     };
 
     recognitionRef.current = recognition;
+    try {
+      recognition.start();
+      enSesionRef.current = true;
+    } catch (err) {
+      console.warn("[useSpeechRecognition] no pudo iniciar:", err);
+      terminar();
+    }
+  }, [lang, terminar]);
+  arrancarSesionRef.current = arrancarSesion;
 
+  useEffect(() => {
+    setDisponible(
+      Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)
+    );
     return () => {
       activoRef.current = false;
       if (relojRef.current) clearInterval(relojRef.current);
+      const recognition = recognitionRef.current;
+      if (!recognition) return;
       recognition.onresult = null;
       recognition.onerror = null;
       recognition.onend = null;
@@ -150,10 +146,10 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
         // ya estaba detenido
       }
     };
-  }, [lang, arrancarSesion, terminar]);
+  }, []);
 
   const iniciar = useCallback(() => {
-    if (!recognitionRef.current || activoRef.current) return;
+    if (!disponible || activoRef.current) return;
     setError(null);
     setTranscripcion("");
     acumuladoRef.current = "";
@@ -176,7 +172,7 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
         else terminar();
       }
     }, 300);
-  }, [arrancarSesion, terminar]);
+  }, [disponible, arrancarSesion, terminar]);
 
   const detener = useCallback(() => {
     if (!recognitionRef.current) return;
