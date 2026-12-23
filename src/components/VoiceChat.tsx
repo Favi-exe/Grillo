@@ -88,7 +88,7 @@ export default function VoiceChat({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [riesgo, setRiesgo] = useState<{ familiaAvisada: boolean } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const finRef = useRef<HTMLDivElement | null>(null);
+  const charlaRef = useRef<HTMLDivElement | null>(null);
 
   const { disponible: sttDisponible, escuchando, transcripcion, error: sttError, iniciar, detener } =
     useSpeechRecognition("es-419");
@@ -140,7 +140,12 @@ export default function VoiceChat({
   useEffect(() => () => { analizadorRef.current?.detener(0); }, []);
 
   useEffect(() => {
-    finRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    // Solo se desplaza el cuadro de la charla: scrollIntoView movía la página
+    // entera y el botón se escapaba de la pantalla. Sin mensajes no hay nada que bajar.
+    const caja = charlaRef.current;
+    if (caja && (historia.length > 0 || transcripcion)) {
+      caja.scrollTo({ top: caja.scrollHeight, behavior: "smooth" });
+    }
   }, [historia, estado, transcripcion]);
 
   // Conversación "audio por audio": si el último mensaje lo mandaste
@@ -270,7 +275,7 @@ export default function VoiceChat({
           estado={estado}
           className="absolute left-1/2 -translate-x-1/2 -top-[4.5rem] w-32 h-32 z-10 drop-shadow-[0_8px_10px_rgba(74,59,92,0.35)]"
         />
-        <div className="relative w-full bg-sand-50/95 backdrop-blur-sm rounded-4xl shadow-inner p-4 mb-6 min-h-[180px] max-h-[50vh] overflow-y-auto flex flex-col gap-3">
+        <div ref={charlaRef} className="relative w-full bg-sand-50/95 backdrop-blur-sm rounded-4xl shadow-inner p-4 mb-6 min-h-[180px] max-h-[50vh] overflow-y-auto flex flex-col gap-3">
           {historia.length === 0 && (
             <div className="flex flex-col items-center text-center py-2">
               {avatar !== "griyo" ? (
@@ -295,7 +300,6 @@ export default function VoiceChat({
             </div>
           )}
           {estado === "pensando" && <ThinkingDots />}
-          <div ref={finRef} />
         </div>
 
         <div className="flex flex-col items-center">
