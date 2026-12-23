@@ -11,11 +11,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * personas mayores hablan con pausas: así se perdían frases enteras (en una
  * prueba, "no sé, siento que me quiero matar" llegó como "no sé"). Por eso
  * se reinicia solo después de cada corte y junta lo dicho, hasta que la
- * persona toque el botón o se quede callada SILENCIO_MS. No se usa
- * `continuous = true` porque en Android repite frases en los resultados.
+ * persona toque el botón o se quede callada SILENCIO_MS. `continuous = true`
+ * solo se usa en computador: ahí evita los huecos entre reinicios, pero en
+ * Android repite frases en los resultados y en iPhone no es confiable.
  */
 
-const SILENCIO_MS = 3500;
+// Margen para pensar a mitad de una frase. Quien termina antes toca el botón.
+const SILENCIO_MS = 8000;
 const ESPERA_INICIAL_MS = 15000;
 const ERRORES_IGNORABLES = new Set(["no-speech", "aborted"]);
 
@@ -92,7 +94,10 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
 
     const recognition = new SpeechRecognition();
     recognition.lang = lang;
-    recognition.continuous = false;
+    const esMovil =
+      /Android|iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    recognition.continuous = !esMovil;
     recognition.interimResults = true;
 
     recognition.onresult = (event: any) => {
@@ -120,7 +125,10 @@ export function useSpeechRecognition(lang = "es-419"): UseSpeechRecognitionResul
       // Android a veces cierra sin marcar como final lo último que oyó.
       acumuladoRef.current = unir(
         acumuladoRef.current,
-        sesionFinalRef.current || sesionProvisionalRef.current
+        // En modo continuo lo provisional es la frase siguiente, no una copia.
+        recognition.continuous
+          ? unir(sesionFinalRef.current, sesionProvisionalRef.current)
+          : sesionFinalRef.current || sesionProvisionalRef.current
       );
       sesionFinalRef.current = "";
       sesionProvisionalRef.current = "";
