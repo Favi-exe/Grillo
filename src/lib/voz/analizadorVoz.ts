@@ -10,14 +10,14 @@ import { segmentarEnergia } from "@/lib/voz/metricas";
 
 const MUESTREO_MS = 40;
 
-/** En iPhone/iPad usar el micrófono para dos cosas a la vez puede cortar el reconocimiento de voz: ahí no se mide. */
+/** En celulares y tablets usar el micrófono para dos cosas a la vez puede dejar sin audio al reconocimiento de voz: ahí no se mide. */
 export function puedeMedirVoz(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") return false;
   if (process.env.NEXT_PUBLIC_MEDIR_VOZ === "0") return false;
   if (!navigator.mediaDevices?.getUserMedia || typeof AudioContext === "undefined") return false;
   const ua = navigator.userAgent;
   const esIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  return !esIOS;
+  return !esIOS && !/Android/.test(ua);
 }
 
 export class AnalizadorVoz {
